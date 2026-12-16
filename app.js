@@ -178,13 +178,43 @@ function showResult(title,seg){
 var HOT=['向內找','心性','執著','學法','煉功','矛盾','業力','救人','提高','善','忍','慈悲','精進','消業','正念','病業'];
 var searchTimer=null;
 function hits(kw){return DATA.segments.filter(function(s){return s.text.indexOf(kw)>-1||s.label.indexOf(kw)>-1||(s.source&&s.source.display&&s.source.display.indexOf(kw)>-1)})}
+/* 困難輸入拆關鍵詞：去虛詞贅字，取核心詞與雙字詞計分比對（例：我被騙了→被騙） */
+function coreTerms(kw){
+  var s=String(kw).replace(/[\s，。！？、；：「」『』（）()…·,.!?;:'"\-—]/g,'');
+  s=s.replace(/^(我|我們|自己|現在|最近|真的|覺得|感覺|想要|應該|怎麼|怎麼辦|為什麼|請問)+/,'');
+  var stop='我了的嗎呢吧啊呀喔哦就都也很還又再把讓給跟和與在是有沒這那個們他她它你您會能要想去來到說講看聽做事時候問題困難遇到碰到';
+  var clean=s.split('').filter(function(c){return stop.indexOf(c)<0}).join('');
+  var terms=[],seen={};
+  function add(x){if(x&&x.length>=2&&!seen[x]){seen[x]=1;terms.push(x)}}
+  if(clean.length>=2&&clean.length<=6)add(clean);
+  for(var i=0;i+1<clean.length;i++)add(clean.substr(i,2));
+  for(var j=0;j+2<clean.length;j++)add(clean.substr(j,3));
+  if(!terms.length&&s.length>=2)add(s);
+  return {core:clean||s,terms:terms};
+}
+function scoredHits(kw){
+  var ct=coreTerms(kw);
+  if(kw.length<=4){var exact=hits(kw);if(exact.length)return{list:exact,core:kw,terms:[kw],exact:true}}
+  var scored=DATA.segments.map(function(s){
+    var score=0;
+    ct.terms.forEach(function(term){
+      if(s.label.indexOf(term)>-1)score+=12;
+      if(s.source&&s.source.display&&s.source.display.indexOf(term)>-1)score+=3;
+      var idx=0,cnt=0;while((idx=s.text.indexOf(term,idx))>-1&&cnt<5){cnt++;idx+=term.length}
+      score+=cnt*2;
+    });
+    if(s.text.indexOf(kw)>-1)score+=50;
+    return{s:s,score:score};
+  }).filter(function(x){return x.score>=4}).sort(function(a,b){return b.score-a.score});
+  return{list:scored.slice(0,30).map(function(x){return x.s}),core:ct.core,terms:ct.terms,exact:false,total:scored.length};
+}
 function renderSearch(){
   var p=$('#page-search');
   var hot=HOT.map(function(k){return [k,hits(k).length]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,12);
   p.innerHTML='<div class="pg-head grid-min">'+photo('books-sky.webp',960,300,'藍天白雲上的《轉法輪》','#9cc2ea','78% 50%')
     +'<div><p class="eyebrow rise">經文檢索</p><h2 class="h2 rise">打幾個字，<em>找到那一段</em></h2>'
     +'<p class="lead">在本庫收錄的 '+DATA.segments.length+' 段經文裡找；查全部經書，請到官網經書檢索。</p></div></div>'
-    +'<div class="search-box"><label class="sr-only" for="kw">輸入關鍵字</label><input class="search-in" id="kw" type="search" placeholder="輸入關鍵字，例如：向內找" autocomplete="off"></div>'
+    +'<div class="search-box"><label class="sr-only" for="kw">輸入關鍵字</label><input class="search-in" id="kw" type="search" placeholder="輸入關鍵字，或寫下困難，例如：我被騙了" autocomplete="off"></div>'
     +'<div class="hot" id="hot"><span>常用詞</span>'+hot.map(function(x){return '<button type="button" data-kw="'+esc(x[0])+'">'+esc(x[0])+'<i>'+x[1]+'</i></button>'}).join('')+'</div>'
     +'<a class="btn btn-navy official" href="'+OFFICIAL_SEARCH+'" target="_blank" rel="noopener">到官網經書檢索，查全部經書 ↗</a>'
     +'<div class="search-out" id="searchOut" aria-live="polite"></div>';
@@ -203,9 +233,11 @@ function runSearch(kw,typed){
 }
 function skel(){var h='';for(var i=0;i<2;i++)h+='<div class="skel" aria-hidden="true"><div class="bar" style="width:42%"></div><div class="bar"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:64%"></div></div>';return h}
 function doSearch(kw){
-  var hs=hits(kw),out=$('#searchOut');
-  if(!hs.length){out.innerHTML='<p class="result-count">本庫 '+DATA.segments.length+' 段經文裡，沒有找到「'+esc(kw)+'」。</p><p class="note">本庫是同修節錄的段落；全部經書請點上面的按鈕，到官網經書檢索查。</p>';after(out);return}
-  out.innerHTML='<p class="result-count">找到 '+hs.length+' 段經文有「'+esc(kw)+'」</p>'+hs.map(function(s){return cardHTML(s,{keyword:kw,goScen:true})}).join('');
+  var r=scoredHits(kw),hs=r.list,out=$('#searchOut');
+  var coreTip=(!r.exact&&r.core&&r.core!==kw&&r.core.length<=6)?'已拆出關鍵詞「'+esc(r.core)+'」。':'';
+  if(!hs.length){out.innerHTML='<p class="result-count">本庫 '+DATA.segments.length+' 段經文裡，沒有找到「'+esc(kw)+'」。'+coreTip+'</p><p class="note">本庫是同修節錄的段落；請到官網經書檢索，用關鍵詞「'+esc(r.core||kw)+'」搜尋全部經書。</p><a class="btn btn-navy official" href="'+OFFICIAL_SEARCH+'" target="_blank" rel="noopener">到官網經書檢索，用「'+esc(r.core||kw)+'」查 ↗</a>';after(out);return}
+  var shown=r.exact?hs.length:(r.total||hs.length);
+  out.innerHTML='<p class="result-count">'+coreTip+'找到 '+shown+' 段相關經文'+(shown>hs.length?'，先顯示最相關的 '+hs.length+' 段':'')+'</p>'+hs.map(function(s){return cardHTML(s,{keyword:r.exact?kw:r.core,goScen:true})}).join('');
   after(out);
 }
 
