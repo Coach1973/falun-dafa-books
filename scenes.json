@@ -1,0 +1,337 @@
+[
+ {
+  "name": "做決定想太多",
+  "order": 1,
+  "count": 1
+ },
+ {
+  "name": "同修做錯、看別人不順眼",
+  "order": 2,
+  "count": 1
+ },
+ {
+  "name": "分不清自己的思想、被社會污染",
+  "order": 3,
+  "count": 1
+ },
+ {
+  "name": "家人孩子管不了",
+  "order": 4,
+  "count": 1
+ },
+ {
+  "name": "看電視手機、資訊污染",
+  "order": 5,
+  "count": 3
+ },
+ {
+  "name": "工作必須接觸常人資訊",
+  "order": 6,
+  "count": 1
+ },
+ {
+  "name": "家庭壓力、學位與工作",
+  "order": 7,
+  "count": 1
+ },
+ {
+  "name": "矛盾困難不公平時向內找",
+  "order": 8,
+  "count": 1
+ },
+ {
+  "name": "不精進、帶修不修",
+  "order": 9,
+  "count": 3
+ },
+ {
+  "name": "身體不舒服、消業",
+  "order": 10,
+  "count": 1
+ },
+ {
+  "name": "同修有魔難怎麼幫",
+  "order": 11,
+  "count": 1
+ },
+ {
+  "name": "病業、求治病",
+  "order": 12,
+  "count": 1
+ },
+ {
+  "name": "煉功身體反應",
+  "order": 13,
+  "count": 1
+ },
+ {
+  "name": "怕病、歡喜心、害怕心",
+  "order": 14,
+  "count": 2
+ },
+ {
+  "name": "學法悟不到",
+  "order": 15,
+  "count": 1
+ },
+ {
+  "name": "沒時間學法",
+  "order": 16,
+  "count": 3
+ },
+ {
+  "name": "心結解不開、觀念放不下",
+  "order": 17,
+  "count": 2
+ },
+ {
+  "name": "放不下錢工作慾望",
+  "order": 18,
+  "count": 2
+ },
+ {
+  "name": "羨慕別人有錢有福",
+  "order": 19,
+  "count": 2
+ },
+ {
+  "name": "同修矛盾、心裡不平",
+  "order": 20,
+  "count": 2
+ },
+ {
+  "name": "覺得修煉太難、忍不住",
+  "order": 21,
+  "count": 1
+ },
+ {
+  "name": "勸人學法、家人不修",
+  "order": 22,
+  "count": 1
+ },
+ {
+  "name": "不重視學法",
+  "order": 23,
+  "count": 3
+ },
+ {
+  "name": "有人惹我、遇到麻煩事",
+  "order": 24,
+  "count": 1
+ },
+ {
+  "name": "吃苦為什麼",
+  "order": 25,
+  "count": 3
+ },
+ {
+  "name": "病業魔難",
+  "order": 26,
+  "count": 3
+ },
+ {
+  "name": "有求之心",
+  "order": 27,
+  "count": 2
+ },
+ {
+  "name": "替人承擔業力",
+  "order": 28,
+  "count": 1
+ },
+ {
+  "name": "矛盾向內找",
+  "order": 29,
+  "count": 4
+ },
+ {
+  "name": "配合做事主意不同",
+  "order": 30,
+  "count": 1
+ },
+ {
+  "name": "媒體與現代觀念",
+  "order": 31,
+  "count": 5
+ },
+ {
+  "name": "救度眾生",
+  "order": 32,
+  "count": 3
+ },
+ {
+  "name": "正念",
+  "order": 33,
+  "count": 2
+ },
+ {
+  "name": "觀念轉變",
+  "order": 34,
+  "count": 1
+ },
+ {
+  "name": "捨與守德",
+  "order": 35,
+  "count": 1
+ },
+ {
+  "name": "修煉是自己修",
+  "order": 36,
+  "count": 1
+ },
+ {
+  "name": "過關求消難",
+  "order": 37,
+  "count": 1
+ },
+ {
+  "name": "心性提高",
+  "order": 38,
+  "count": 2
+ },
+ {
+  "name": "名利",
+  "order": 39,
+  "count": 1
+ },
+ {
+  "name": "被罵被欺負",
+  "order": 40,
+  "count": 4
+ },
+ {
+  "name": "不長功",
+  "order": 41,
+  "count": 1
+ },
+ {
+  "name": "煉功與修心",
+  "order": 42,
+  "count": 1
+ },
+ {
+  "name": "法大",
+  "order": 43,
+  "count": 1
+ },
+ {
+  "name": "承受壓力",
+  "order": 44,
+  "count": 1
+ },
+ {
+  "name": "環境複雜",
+  "order": 45,
+  "count": 2
+ },
+ {
+  "name": "放不下利益",
+  "order": 46,
+  "count": 1
+ },
+ {
+  "name": "德",
+  "order": 47,
+  "count": 1
+ },
+ {
+  "name": "善",
+  "order": 48,
+  "count": 1
+ },
+ {
+  "name": "魔性",
+  "order": 49,
+  "count": 1
+ },
+ {
+  "name": "宗教與政治誤解",
+  "order": 50,
+  "count": 2
+ },
+ {
+  "name": "緣份與使命",
+  "order": 51,
+  "count": 1
+ },
+ {
+  "name": "社會中修煉",
+  "order": 52,
+  "count": 1
+ },
+ {
+  "name": "身體狀況",
+  "order": 53,
+  "count": 1
+ },
+ {
+  "name": "聽信胡言亂語",
+  "order": 54,
+  "count": 1
+ },
+ {
+  "name": "精進",
+  "order": 55,
+  "count": 1
+ },
+ {
+  "name": "好人壞人標準",
+  "order": 56,
+  "count": 1
+ },
+ {
+  "name": "真善忍",
+  "order": 57,
+  "count": 1
+ },
+ {
+  "name": "神傳文化",
+  "order": 58,
+  "count": 1
+ },
+ {
+  "name": "工作與學法",
+  "order": 59,
+  "count": 1
+ },
+ {
+  "name": "功能好奇",
+  "order": 60,
+  "count": 1
+ },
+ {
+  "name": "奮鬥改變命運",
+  "order": 61,
+  "count": 1
+ },
+ {
+  "name": "修煉改變人生",
+  "order": 62,
+  "count": 1
+ },
+ {
+  "name": "歷史身分好奇",
+  "order": 63,
+  "count": 1
+ },
+ {
+  "name": "衝突不高興時向內找",
+  "order": 64,
+  "count": 1
+ },
+ {
+  "name": "洪法方式",
+  "order": 65,
+  "count": 1
+ },
+ {
+  "name": "理性認識法",
+  "order": 66,
+  "count": 1
+ },
+ {
+  "name": "覺得事情是偶然",
+  "order": 67,
+  "count": 1
+ }
+]

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>法輪大法・比學比修</title>
+<style>
+:root{--navy:#0b2a5b;--navy2:#123a7a;--blue:#1d5bbf;--gold:#f2b705;--gold2:#ffd94d;
+--card:#fffdf6;--ink:#1c2a44;--muted:#5a6a86;--line:#e7dcc0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:SimSun,"新細明體","細明體",PMingLiU,MingLiU,Georgia,"Palatino Linotype","Book Antiqua",Palatino,serif;
+background:radial-gradient(1400px 900px at 50% -10%,#1d4e9e 0%,var(--navy) 55%,#061a3d 100%);
+color:var(--ink);font-size:22px;line-height:1.75;min-height:100dvh;
+word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+#flowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;z-index:0}
+#wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:64px 24px 48px;text-align:center}
+.kicker{font-size:22px;letter-spacing:.5em;text-indent:.5em;color:#ffe9a8}
+h1{margin:10px 0 6px;font-size:76px;letter-spacing:.18em;text-indent:.18em;color:var(--gold2);
+font-weight:800;text-wrap:balance;line-height:1.25;text-shadow:0 4px 28px rgba(0,0,0,.4)}
+.sub{font-size:24px;color:#dbe7ff;letter-spacing:.14em}
+.counts{font-size:22px;color:#ffe9a8;margin-top:12px}
+.ask{font-size:28px;color:#fff;font-weight:800;margin:44px 0 8px;text-wrap:balance}
+.recommend{font-size:20px;color:#bcd2f5;margin:0 0 26px}
+#continueBox{display:none;margin:0 auto 30px;max-width:640px;background:rgba(255,217,77,.14);
+border:2px dashed var(--gold);border-radius:20px;padding:20px}
+#continueBox .t{font-size:22px;color:#ffe9a8;margin-bottom:12px}
+.continue-btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));
+color:#4d3800;font-size:26px;font-weight:800;border-radius:999px;padding:14px 48px;text-decoration:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto}
+.choice{display:block;text-decoration:none;background:var(--card);border:3px solid var(--line);
+border-radius:28px;padding:40px 28px 32px;box-shadow:0 14px 40px rgba(0,0,0,.35);
+transition:transform .15s,border-color .15s;min-width:0;position:relative}
+.choice:hover{border-color:var(--gold);transform:translateY(-4px)}
+.choice:active{transform:scale(.98)}
+.choice .icon{width:84px;height:84px;margin:0 auto 16px;color:var(--navy)}
+.choice .icon svg{width:100%;height:100%;fill:currentColor}
+.choice .name{font-size:38px;font-weight:800;color:var(--navy);letter-spacing:.2em;text-indent:.2em}
+.choice .desc{font-size:20px;color:var(--muted);margin-top:10px;line-height:1.7}
+.choice .go{display:inline-block;margin-top:20px;background:var(--navy);color:var(--gold2);
+font-size:22px;font-weight:800;border-radius:999px;padding:10px 36px}
+.badge{display:none;position:absolute;top:16px;right:16px;background:var(--gold);color:#4d3800;
+font-size:20px;font-weight:800;border-radius:999px;padding:2px 18px}
+.choice.recommended{border-color:var(--gold)}
+.choice.recommended .badge{display:block}
+footer{text-align:center;font-size:20px;color:#bcd2f5;padding:44px 0 0}
+@media (max-width:700px){
+  #wrap{padding:44px 18px 40px}
+  h1{font-size:46px}
+  .cards{display:flex;flex-direction:column;gap:18px}
+  .choice.recommended{order:-1}
+  .choice{padding:30px 22px 26px}
+}
+</style>
+</head>
+<body>
+<canvas id="flowCanvas"></canvas>
+<div id="wrap">
+  <div class="kicker">情境學法 ・ 隨緣一抽 ・ 經文檢索</div>
+  <h1>法輪大法・比學比修</h1>
+  <div class="sub">遇到情境，看師父在經書裡怎麼指導</div>
+  <div class="counts">已收錄 93 段經文 ・ 62 個情境</div>
+  <div class="ask">請選擇您要用的版本</div>
+  <p class="recommend" id="recommend"></p>
+  <div id="continueBox">
+    <div class="t" id="continueText"></div>
+    <a class="continue-btn" id="continueBtn" href="#">直接進入</a>
+  </div>
+  <div class="cards">
+    <a class="choice" id="choiceWeb" href="比學比修-網址版.html">
+      <span class="badge">推薦</span>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg></div>
+      <div class="name">網頁版</div>
+      <div class="desc">大畫面、寬版面，左邊情境導覽、右邊讀經文，適合電腦與平板。</div>
+      <span class="go">進入網頁版</span>
+    </a>
+    <a class="choice" id="choiceMobile" href="比學比修-手機版原型.html">
+      <span class="badge">推薦</span>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm3 14.5h4V21h-4v-1.5z"/></svg></div>
+      <div class="name">手機版</div>
+      <div class="desc">手機 App 介面，底部五格導覽，單手操作，適合手機隨身學法。</div>
+      <span class="go">進入手機版</span>
+    </a>
+  </div>
+  <footer>本網頁由 Muse AI 製作</footer>
+</div>
+<script>
+(function(){
+  var isMobile = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 700;
+  var rec = isMobile ? 'mobile' : 'web';
+  document.getElementById(isMobile ? 'choiceMobile' : 'choiceWeb').classList.add('recommended');
+  document.getElementById('recommend').textContent = isMobile
+    ? '您現在用的是手機畫面，推薦手機版；也可以自由選網頁版。'
+    : '您現在用的是大畫面，推薦網頁版；也可以自由選手機版。';
+  var saved = localStorage.getItem('bxbx-version');
+  if(saved === 'web' || saved === 'mobile'){
+    var box = document.getElementById('continueBox');
+    box.style.display = 'block';
+    document.getElementById('continueText').textContent =
+      '您上次選的是' + (saved === 'web' ? '網頁版' : '手機版') + '，可以直接進入，或在下方重新選擇。';
+    var btn = document.getElementById('continueBtn');
+    btn.href = saved === 'web' ? '比學比修-網址版.html' : '比學比修-手機版原型.html';
+    btn.textContent = '直接進入' + (saved === 'web' ? '網頁版' : '手機版');
+  }
+  document.getElementById('choiceWeb').addEventListener('click', function(){
+    localStorage.setItem('bxbx-version','web'); });
+  document.getElementById('choiceMobile').addEventListener('click', function(){
+    localStorage.setItem('bxbx-version','mobile'); });
+  var cv = document.getElementById('flowCanvas'), ctx = cv.getContext('2d');
+  var W, H, parts = [], running = true;
+  function resize(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    var n = Math.min(90, Math.floor(W*H/16000));
+    parts = [];
+    for(var i=0;i<n;i++) parts.push({x:Math.random()*W,y:Math.random()*H,
+      vx:.3+Math.random()*.7,vy:(Math.random()-.5)*.4,r:1+Math.random()*2.2,
+      hue:Math.random()<.6?'255,217,77':'140,190,255'});
+  }
+  resize(); addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', function(){ running = !document.hidden; });
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(function(p){
+      p.x += p.vx; p.y += p.vy + Math.sin(p.x*.01)*.25;
+      if(p.x > W+10){ p.x = -10; p.y = Math.random()*H; }
+      if(p.y < -10) p.y = H+10; if(p.y > H+10) p.y = -10;
+      var g = ctx.createLinearGradient(p.x-46,p.y,p.x,p.y);
+      g.addColorStop(0,'rgba('+p.hue+',0)'); g.addColorStop(1,'rgba('+p.hue+',.85)');
+      ctx.strokeStyle = g; ctx.lineWidth = p.r; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p.x-46,p.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
