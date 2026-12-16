@@ -106,13 +106,13 @@ function renderRandom(){
   p.innerHTML='<div class="pg-head grid-min">'+photo('hands-lotus.webp',676,600,'雙手結印、閉目靜心的煉功人','#6b7f5b')
     +'<div><p class="eyebrow rise">隨緣一抽</p><h2 class="h2 rise">交給<em>緣分</em>，讀一段</h2><p class="lead">心裡有事、不知從何讀起，就轉一轉，或翻一張牌。</p></div></div>'
     +'<div class="toggle-row" role="group" aria-label="抽法"><button class="btn on" type="button" id="tgWheel" aria-pressed="true">幸運大轉盤</button><button class="btn btn-line" type="button" id="tgNine" aria-pressed="false">九宮格翻牌</button></div>'
-    +'<div class="rand-stage" id="randWheel"><div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheel" width="680" height="680" role="img" aria-label="幸運大轉盤：十二個情境"></canvas></div>'
+    +'<div class="rand-stage" id="randWheel"><div class="wheel-wrap"><div class="wheel-pointer"></div><button class="wheel-center" type="button" id="wheelCenter" aria-label="按中間比學比修，轉一轉"><span>比學<br>比修</span></button><canvas id="wheel" width="680" height="680" role="img" aria-label="幸運大轉盤：十二個情境"></canvas></div>'
       +'<div class="spin-row"><button class="btn btn-gold pulse-cta" type="button" id="spinBtn">'+SPIN_SVG+'<span>轉一轉</span></button><button class="btn btn-ghost" type="button" id="reWheel">換一組情境</button></div></div>'
     +'<div class="rand-stage" id="randNine" hidden><div class="nine" id="nineGrid"></div><p class="flip-count" aria-live="polite">已翻 <b id="flipN">0</b>／9 張</p>'
       +'<div class="spin-row"><button class="btn btn-gold" type="button" id="nineReset">重新洗牌</button></div></div>'
     +'<div id="randResult" class="search-out" aria-live="polite"></div>';
   $('#tgWheel').onclick=function(){switchRand(true)};$('#tgNine').onclick=function(){switchRand(false)};
-  $('#spinBtn').onclick=spinWheel;$('#reWheel').onclick=function(){if(!spinning){pickWheel();drawWheel()}};$('#nineReset').onclick=buildNine;
+  $('#spinBtn').onclick=spinWheel;$('#wheelCenter').onclick=spinWheel;$('#reWheel').onclick=function(){if(!spinning){pickWheel();drawWheel()}};$('#nineReset').onclick=buildNine;
   pickWheel();drawWheel();
   if(document.fonts&&document.fonts.load)document.fonts.load('700 30px "Noto Serif TC"','比學比修情境').then(drawWheel,function(){});
   buildNine();after(p);
