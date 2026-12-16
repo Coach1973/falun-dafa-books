@@ -305,6 +305,7 @@ section{position:relative}
 .js img.fade.ok{opacity:1}
 
 /* ---------- 響應 ---------- */
+@media (max-width:1420px){.menu a{padding:8px 9px}.menu .cta{margin-left:2px}}
 @media (max-width:1100px){
   .menu{display:none}
   .burger{display:block}
@@ -369,11 +370,13 @@ section{position:relative}
     <a class="brand" id="brandTop" href="#"><i aria-hidden="true"></i>比學比修</a>
     <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
-      <li><a href="#ways" data-curtain>學法</a></li>
-      <li><a href="#scenes" data-curtain>情境</a></li>
-      <li><a href="#daily" data-curtain>今日一段</a></li>
+      <li><a class="nav-go" data-page="scen" href="web.html#scen">情境學法</a></li>
+      <li><a class="nav-go" data-page="random" href="web.html#random">隨緣一抽</a></li>
+      <li><a class="nav-go" data-page="search" href="web.html#search">經文檢索</a></li>
+      <li><a class="nav-go" data-page="daily" href="web.html#daily">每日一推</a></li>
+      <li><a href="tihu.html">醍醐灌頂</a></li>
       <li><a href="#about" data-curtain>認識大法</a></li>
-      <li><a href="web.html#foot">學法足跡</a></li>
+      <li><a class="nav-go" data-page="foot" href="web.html#foot">學法足跡</a></li>
       <li><a class="cta" href="#start" data-curtain>開始學法</a></li>
     </ul>
   </div>
@@ -670,6 +673,7 @@ function initVersion(){
     lp.innerHTML='您上次選的是'+(saved==='web'?'網頁版':'手機版')+'，<a href="'+page(saved)+'">直接進入'+(saved==='web'?'網頁版':'手機版')+' →</a>'}
   $$('.pick').forEach(function(a){a.addEventListener('click',function(){store.set('bxbx-version',a.dataset.ver)})});
   $$('.way').forEach(function(a){a.href=a.dataset.page==='tihu'?'tihu.html':page(VER)+'#'+a.dataset.page});
+  $$('.nav-go').forEach(function(a){a.href=page(VER)+'#'+a.dataset.page});
 }
 
 /* 找情境 */
