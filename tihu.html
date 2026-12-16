@@ -53,7 +53,7 @@ h1{font-size:clamp(56px,10vw,104px);line-height:1.15;letter-spacing:.14em;text-i
 .halo::after{inset:-90px;animation-delay:2.3s;opacity:.6}
 @keyframes haloPulse{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.05);opacity:1}}
 .scene{perspective:1600px;position:relative;z-index:2}
-.card{position:relative;width:100%;aspect-ratio:4/5;max-height:640px;transform-style:preserve-3d;
+.card{cursor:pointer;position:relative;width:100%;aspect-ratio:4/5;max-height:640px;transform-style:preserve-3d;
   transition:transform 1.15s var(--ease);cursor:pointer;will-change:transform}
 .card.flipped{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -97,6 +97,7 @@ h1{font-size:clamp(56px,10vw,104px);line-height:1.15;letter-spacing:.14em;text-i
 .btn-gold:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 46px rgba(232,169,63,.5)}
 .btn-ghost{color:var(--mist);background:rgba(19,48,110,.45);border:2px solid rgba(219,230,242,.5);backdrop-filter:blur(6px)}
 .btn-ghost:hover{border-color:var(--gold-hi);color:var(--gold-hi);transform:translateY(-3px)}
+.card .again{margin-top:18px;font-size:20px;letter-spacing:.25em;text-indent:.25em;color:#8a6a2f;opacity:.75}
 .count{margin-top:22px;font-size:20px;color:#b9cdf0;text-align:center}
 .count b{color:var(--gold-hi)}
 .marquee{margin:56px 0 0;overflow:hidden;border-top:1px solid rgba(219,230,242,.25);border-bottom:1px solid rgba(219,230,242,.25);
@@ -154,6 +155,7 @@ footer .bigname{font-size:34px;letter-spacing:.4em;text-indent:.4em;color:var(--
           <div class="face front">
             <blockquote id="qText"></blockquote>
             <p class="src" id="qSrc"></p>
+            <div class="again">點卡面再抽一張</div>
             <div class="stamp" id="stamp">謝謝師父<br>得到啟發</div>
           </div>
         </div>
@@ -220,15 +222,18 @@ function draw(flipFirst){
     render(q); card.classList.add('flipped'); flipped=true; burst();
   }
 }
-card.addEventListener('click',function(){ if(!flipped) draw(true); });
-card.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!flipped){e.preventDefault();draw(true);} });
-document.getElementById('drawBtn').addEventListener('click',function(){ draw(false); });
+card.addEventListener('click',function(e){
+  if(e.target.closest('a,button')) return; /* 出處連結不誤觸發 */
+  if(flipped) draw(false); else draw(true);
+});
+card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); if(flipped) draw(false); else draw(true);} });
+document.getElementById('drawBtn').addEventListener('click',function(e){ e.stopPropagation(); draw(false); });
 /* 蓋章＋撒彩帶，進度存 localStorage */
 var KEY='bxbx-tihu-stamps';
 function stampTotal(){ try{return parseInt(localStorage.getItem(KEY)||'0',10)||0;}catch(e){return 0;} }
 function showStamps(){ document.getElementById('stampCount').textContent=stampTotal(); }
 showStamps();
-document.getElementById('thankBtn').addEventListener('click',function(){
+document.getElementById('thankBtn').addEventListener('click',function(e){ e.stopPropagation();
   if(!flipped){ draw(true); }
   stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
   try{ localStorage.setItem(KEY,String(stampTotal()+1)); }catch(e){}
