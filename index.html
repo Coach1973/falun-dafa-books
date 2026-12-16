@@ -67,14 +67,14 @@ footer{text-align:center;font-size:20px;color:#bcd2f5;padding:44px 0 0}
     <a class="continue-btn" id="continueBtn" href="#">直接進入</a>
   </div>
   <div class="cards">
-    <a class="choice" id="choiceWeb" href="比學比修-網址版.html">
+    <a class="choice" id="choiceWeb" href="web.html">
       <span class="badge">推薦</span>
       <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg></div>
       <div class="name">網頁版</div>
       <div class="desc">大畫面、寬版面，左邊情境導覽、右邊讀經文，適合電腦與平板。</div>
       <span class="go">進入網頁版</span>
     </a>
-    <a class="choice" id="choiceMobile" href="比學比修-手機版原型.html">
+    <a class="choice" id="choiceMobile" href="mobile.html">
       <span class="badge">推薦</span>
       <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm3 14.5h4V21h-4v-1.5z"/></svg></div>
       <div class="name">手機版</div>
@@ -99,7 +99,7 @@ footer{text-align:center;font-size:20px;color:#bcd2f5;padding:44px 0 0}
     document.getElementById('continueText').textContent =
       '您上次選的是' + (saved === 'web' ? '網頁版' : '手機版') + '，可以直接進入，或在下方重新選擇。';
     var btn = document.getElementById('continueBtn');
-    btn.href = saved === 'web' ? '比學比修-網址版.html' : '比學比修-手機版原型.html';
+    btn.href = saved === 'web' ? 'web.html' : 'mobile.html';
     btn.textContent = '直接進入' + (saved === 'web' ? '網頁版' : '手機版');
   }
   document.getElementById('choiceWeb').addEventListener('click', function(){
