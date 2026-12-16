@@ -7,7 +7,9 @@
 <meta name="description" content="遇到情境，看師父在經書裡怎麼指導。已收錄 973 段經文、108 個情境：情境學法、隨緣一抽、經文檢索、每日一推、醍醐灌頂。">
 <meta property="og:title" content="比學比修｜法輪大法經書情境學法">
 <meta property="og:description" content="遇到情境，看師父在經書裡怎麼指導。">
-<meta property="og:image" content="images/books-sky.webp">
+<meta property="og:image" content="https://falun-dafa-books.bymyway.com/images/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://falun-dafa-books.bymyway.com/images/og-cover.jpg">
 <meta name="theme-color" content="#0b1d47">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,7 +142,7 @@ section{position:relative}
   text-decoration:none;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(28,47,74,.06);transition:transform .25s var(--ease),box-shadow .25s}
 .way:hover,.way.on{transform:translateX(6px);box-shadow:0 0 0 2px var(--gold),0 16px 40px rgba(28,47,74,.12)}
 .way .ph{width:150px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--c,#cfdcea)}
-.way .ph img{width:100%;height:100%;object-fit:cover}
+.way .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .way h3{font-family:var(--serif);font-size:30px;color:var(--ink);margin:0;letter-spacing:.06em}
 .way p{margin:4px 0 0;font-size:20px;color:var(--muted);line-height:1.65}
 .way .go{font-size:20px;color:var(--gold-deep);font-weight:700;white-space:nowrap}
@@ -163,7 +165,7 @@ section{position:relative}
 .chips .none{font-size:20px;color:var(--muted)}
 .scene-photo{position:sticky;top:calc(var(--head) + 24px);margin:0}
 .scene-photo .ph{border-radius:28px;overflow:hidden;aspect-ratio:555/600;background:#8fa678}
-.scene-photo img{width:100%;height:100%;object-fit:cover}
+.scene-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .scene-photo figcaption{font-size:20px;color:var(--muted);margin-top:14px;line-height:1.6}
 .scene-photo blockquote{margin:0 0 20px;font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.7;padding-left:20px;border-left:3px solid var(--gold)}
 
@@ -351,6 +353,12 @@ section{position:relative}
   .opening{display:none}
   .js .tagline.typing .ch{opacity:1}
 }
+
+/* 頁尾橫排修正 2026-12-16：品牌字與導覽橫排，不直排 */
+.foot .wrap{display:block;width:min(1240px,100% - 48px)}
+.foot .bigname{white-space:nowrap;word-break:normal}
+.foot ul.sitemap{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px 32px}
+.foot .foot-credits{display:block;margin-top:24px}
 </style>
 </head>
 <body>
