@@ -3,136 +3,997 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>法輪大法・比學比修</title>
+<title>比學比修｜法輪大法經書情境學法</title>
+<meta name="description" content="遇到情境，看師父在經書裡怎麼指導。已收錄 93 段經文、67 個情境：情境學法、隨緣一抽、經文檢索、每日一推、學法足跡。">
+<meta property="og:title" content="比學比修｜法輪大法經書情境學法">
+<meta property="og:description" content="遇到情境，看師父在經書裡怎麼指導。">
+<meta property="og:image" content="images/books-sky.webp">
+<meta name="theme-color" content="#0b1d47">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--navy:#0b2a5b;--navy2:#123a7a;--blue:#1d5bbf;--gold:#f2b705;--gold2:#ffd94d;
---card:#fffdf6;--ink:#1c2a44;--muted:#5a6a86;--line:#e7dcc0}
+:root{
+  color-scheme:light;
+  --night:#06112e; --deep:#0b1d47; --navy:#13306e;
+  --sky:#2d6fd2; --sky2:#5fa0ea; --azure:#459ad3; --mist:#eef6fc; --cloud:#f7fbff;
+  --gold:#d1a577; --gold-hi:#f3cf7a; --gold-deep:#9a6b2f; --amber:#e8a93f;
+  --ink:#1c2f4a; --text:#3a4a5e; --muted:#5d6c80; --line:#dbe6f2; --paper:#fffdf8;
+  --serif:"Noto Serif TC","Songti TC",PMingLiU,serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --head:78px; --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:SimSun,"新細明體","細明體",PMingLiU,MingLiU,Georgia,"Palatino Linotype","Book Antiqua",Palatino,serif;
-background:radial-gradient(1400px 900px at 50% -10%,#1d4e9e 0%,var(--navy) 55%,#061a3d 100%);
-color:var(--ink);font-size:22px;line-height:1.75;min-height:100dvh;
-word-break:keep-all;line-break:strict;overflow-wrap:break-word}
-#flowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;z-index:0}
-#wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:64px 24px 48px;text-align:center}
-.kicker{font-size:22px;letter-spacing:.5em;text-indent:.5em;color:#ffe9a8}
-h1{margin:10px 0 6px;font-size:76px;letter-spacing:.18em;text-indent:.18em;color:var(--gold2);
-font-weight:800;text-wrap:balance;line-height:1.25;text-shadow:0 4px 28px rgba(0,0,0,.4)}
-.sub{font-size:24px;color:#dbe7ff;letter-spacing:.14em}
-.counts{font-size:22px;color:#ffe9a8;margin-top:12px}
-.ask{font-size:28px;color:#fff;font-weight:800;margin:44px 0 8px;text-wrap:balance}
-.recommend{font-size:20px;color:#bcd2f5;margin:0 0 26px}
-#continueBox{display:none;margin:0 auto 30px;max-width:640px;background:rgba(255,217,77,.14);
-border:2px dashed var(--gold);border-radius:20px;padding:20px}
-#continueBox .t{font-size:22px;color:#ffe9a8;margin-bottom:12px}
-.continue-btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));
-color:#4d3800;font-size:26px;font-weight:800;border-radius:999px;padding:14px 48px;text-decoration:none}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto}
-.choice{display:block;text-decoration:none;background:var(--card);border:3px solid var(--line);
-border-radius:28px;padding:40px 28px 32px;box-shadow:0 14px 40px rgba(0,0,0,.35);
-transition:transform .15s,border-color .15s;min-width:0;position:relative}
-.choice:hover{border-color:var(--gold);transform:translateY(-4px)}
-.choice:active{transform:scale(.98)}
-.choice .icon{width:84px;height:84px;margin:0 auto 16px;color:var(--navy)}
-.choice .icon svg{width:100%;height:100%;fill:currentColor}
-.choice .name{font-size:38px;font-weight:800;color:var(--navy);letter-spacing:.2em;text-indent:.2em}
-.choice .desc{font-size:20px;color:var(--muted);margin-top:10px;line-height:1.7}
-.choice .go{display:inline-block;margin-top:20px;background:var(--navy);color:var(--gold2);
-font-size:22px;font-weight:800;border-radius:999px;padding:10px 36px}
-.badge{display:none;position:absolute;top:16px;right:16px;background:var(--gold);color:#4d3800;
-font-size:20px;font-weight:800;border-radius:999px;padding:2px 18px}
-.choice.recommended{border-color:var(--gold)}
-.choice.recommended .badge{display:block}
-footer{text-align:center;font-size:20px;color:#bcd2f5;padding:44px 0 0}
+html{scroll-padding-top:var(--head)}
+body{margin:0;font-family:var(--sans);font-size:22px;line-height:1.8;color:var(--text);background:var(--cloud);
+  word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
+.nw{white-space:nowrap}
+h1,h2,h3,p,li,blockquote,figcaption{text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.grid-min>*{min-width:0}
+
+/* ---------- 表頭 ---------- */
+.site-head{position:fixed;inset:0 0 auto;z-index:60;height:var(--head);display:flex;align-items:center;
+  transition:background .3s,box-shadow .3s,color .3s;color:#fff}
+.site-head.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.site-head .wrap{display:flex;align-items:center;gap:24px}
+.brand{font-family:var(--serif);font-weight:900;font-size:30px;letter-spacing:.2em;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 14px var(--gold-hi);flex:none}
+.menu{margin-left:auto;display:flex;align-items:center;gap:6px;list-style:none;padding:0;margin-block:0}
+.menu a{display:block;padding:8px 14px;border-radius:999px;font-size:20px;text-decoration:none;white-space:nowrap;font-weight:500}
+.menu a:hover{background:rgba(209,165,119,.18)}
+.menu .cta{background:linear-gradient(180deg,#f6d98e,#e1b25e);color:#3d2a07;font-weight:700;margin-left:8px;box-shadow:0 6px 18px rgba(232,169,63,.35)}
+.burger{display:none;margin-left:auto;width:52px;height:52px;border-radius:14px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- 首屏：光點地球 ---------- */
+.hero{position:relative;min-height:100svh;padding:calc(var(--head) + 8px) 0 40px;color:#fff;isolation:isolate}
+.hero-frame{position:absolute;inset:0;z-index:-1;overflow:hidden;transform-origin:50% 0;will-change:transform;
+  background:
+    radial-gradient(60% 55% at 50% 46%,rgba(95,160,234,.36),transparent 70%),
+    linear-gradient(180deg,var(--night) 0%,var(--deep) 46%,#1b4c9e 82%,#3f86dc 100%)}
+.hero-frame::before{content:"";position:absolute;inset:-4%;background:url(images/galaxy-core.webp) center 40%/cover;opacity:.42;mix-blend-mode:screen;filter:blur(2px)}
+.hero-frame .stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 12%,#ffe9b0,transparent),radial-gradient(1px 1px at 63% 74%,#fff,transparent),radial-gradient(1.3px 1.3px at 82% 26%,#fff,transparent),radial-gradient(1px 1px at 91% 58%,#cfe0ff,transparent),radial-gradient(1.2px 1.2px at 7% 82%,#fff,transparent),radial-gradient(1px 1px at 38% 38%,#fff,transparent),radial-gradient(1.1px 1.1px at 72% 44%,#ffe9b0,transparent);background-size:420px 420px;opacity:.8}
+.hero-frame::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:url(images/sky-clouds.webp) center bottom/cover;opacity:.55;
+  -webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+.hero-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:20px;letter-spacing:.42em;text-indent:.42em;color:#f6e3b8;margin:0;font-weight:500}
+.globe-box{--g:min(92vw,calc(100svh - 430px),640px);position:relative;width:var(--g);aspect-ratio:1;min-width:300px;margin:0}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.globe-box::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(6,17,46,.82),rgba(6,17,46,.35) 70%,transparent);pointer-events:none}
+.globe-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;pointer-events:none;
+  font-family:var(--serif);font-weight:900;font-size:clamp(50px,calc(var(--g) * .17),110px);line-height:1.04;letter-spacing:.08em;text-indent:.08em;white-space:nowrap;display:flex;flex-direction:column;align-items:center;
+  background:linear-gradient(180deg,#fff7dc 8%,#f3cf7a 52%,#d39a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(243,207,122,.55)) drop-shadow(0 3px 0 rgba(6,17,46,.6))}
+.globe-hint{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%);font-size:20px;color:#cfe0fa;white-space:nowrap;pointer-events:none;opacity:.9}
+.globe-tip{position:absolute;pointer-events:none;transform:translate(-50%,-140%);background:rgba(255,253,248,.96);color:var(--ink);
+  font-size:20px;font-weight:700;padding:4px 14px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.globe-tip.on{opacity:1}
+.tagline{position:relative;font-family:var(--serif);font-size:clamp(24px,2.3vw,32px);font-weight:700;color:#fff;margin:6px 0 0;letter-spacing:.08em;min-height:1.6em}
+.tagline .ch{transition:opacity .12s}
+.js .tagline.typing .ch{opacity:0}
+.js .tagline.typing .ch.on{opacity:1}
+.caret{position:absolute;left:var(--cx,0);top:var(--cy,0);width:3px;height:1.2em;background:var(--gold-hi);margin-top:.2em;animation:blink 1s steps(1) infinite}
+.caret.out{opacity:0;transition:opacity .5s}
+@keyframes blink{50%{opacity:0}}
+.counts{display:flex;gap:10px 34px;flex-wrap:wrap;justify-content:center;margin:12px 0 0;padding:0;list-style:none}
+.counts li{display:flex;align-items:baseline;gap:8px;font-size:20px;color:#dbe7fb}
+.counts b{font-family:var(--serif);font-size:40px;color:var(--gold-hi);font-weight:900;line-height:1;display:inline-flex}
+/* ⑨ 滾輪數字 */
+.stat-digit{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.stat-digit span{display:block;transform:translateY(calc(var(--end) * -1em));transition:transform 1s var(--ease);transition-delay:calc(var(--stat,0)*70ms + var(--pos,0)*45ms)}
+.stat-digit i{display:block;height:1em;font-style:normal}
+.stat-digit i::before{content:attr(data-d)}
+[data-motion="ready"] .stat-digit span{transform:translateY(0);transition:none}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:10px 30px;border-radius:999px;font-size:22px;font-weight:700;
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s,background .2s;position:relative}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(180deg,#f8dd96,#e2ae55);color:#3a2705;box-shadow:0 10px 30px rgba(232,169,63,.4)}
+.btn-gold:hover{box-shadow:0 14px 36px rgba(232,169,63,.55)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-navy{background:var(--deep);color:#fbe7b8}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+.badge{position:absolute;top:-14px;right:10px;background:#fff;color:var(--gold-deep);font-size:20px;line-height:1;padding:5px 12px;border-radius:999px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2);display:none}
+.recommended .badge{display:block}
+.last-pick{font-size:20px;color:#dbe7fb;margin:14px 0 0}
+.last-pick a{color:var(--gold-hi);font-weight:700}
+
+/* ---------- 共用區塊 ---------- */
+section{position:relative}
+.sec{padding:120px 0}
+.eyebrow{font-size:20px;letter-spacing:.32em;color:var(--gold-deep);font-weight:700;margin:0 0 10px}
+.h2{font-family:var(--serif);font-weight:900;font-size:clamp(38px,4.4vw,60px);line-height:1.25;color:var(--ink);margin:0;letter-spacing:.04em}
+.h2 em{font-style:normal;color:var(--gold-deep)}
+.lead{font-size:22px;color:var(--muted);max-width:34em;margin:18px 0 0}
+/* ⑪ 文字升起 */
+.js .rise{opacity:0;clip-path:inset(0 0 100%);transform:translateY(28px);transition:opacity .8s var(--ease),transform .9s var(--ease),clip-path .9s var(--ease)}
+.js .rise.in{opacity:1;clip-path:inset(0 0 -10%);transform:none}
+
+/* ---------- 五種學法 ---------- */
+.ways{background:linear-gradient(180deg,#3f86dc 0,#bcd8f3 180px,var(--cloud) 520px)}
+.ways::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:url(images/sky-clouds.webp) center top/cover;opacity:.9;pointer-events:none;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+.ways .lead{color:var(--ink)}
+.ways .wrap{position:relative}
+.ways-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:56px}
+.ways-head .h2{color:var(--ink)}
+.ways-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.morph{position:sticky;top:calc(var(--head) + 24px);aspect-ratio:1;width:min(100%,calc(100svh - var(--head) - 60px));margin-inline:auto;border-radius:32px;overflow:hidden;
+  background:radial-gradient(70% 70% at 50% 40%,#1d4c9e,var(--deep) 70%,var(--night));box-shadow:0 30px 70px rgba(11,29,71,.35)}
+.morph canvas{position:absolute;inset:0;width:100%;height:100%}
+.morph-cap{position:absolute;left:28px;right:28px;bottom:22px;color:#e9f1ff;font-size:20px;display:flex;justify-content:space-between;gap:10px}
+.morph-cap b{font-family:var(--serif);color:var(--gold-hi);font-size:26px}
+.way-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.way{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:center;padding:16px 24px 16px 16px;border-radius:24px;background:#fff;
+  text-decoration:none;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(28,47,74,.06);transition:transform .25s var(--ease),box-shadow .25s}
+.way:hover,.way.on{transform:translateX(6px);box-shadow:0 0 0 2px var(--gold),0 16px 40px rgba(28,47,74,.12)}
+.way .ph{width:150px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--c,#cfdcea)}
+.way .ph img{width:100%;height:100%;object-fit:cover}
+.way h3{font-family:var(--serif);font-size:30px;color:var(--ink);margin:0;letter-spacing:.06em}
+.way p{margin:4px 0 0;font-size:20px;color:var(--muted);line-height:1.65}
+.way .go{font-size:20px;color:var(--gold-deep);font-weight:700;white-space:nowrap}
+.way .num{font-family:var(--serif);color:var(--gold);font-size:20px;margin-right:10px}
+
+/* ---------- 情境 ---------- */
+.scenes{background:var(--paper)}
+.scenes-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}
+.finder{display:flex;gap:12px;align-items:center;margin:30px 0 22px;flex-wrap:wrap}
+.finder label{font-size:20px;color:var(--ink);font-weight:700}
+.finder input{flex:1 1 320px;min-width:0;font:inherit;font-size:22px;padding:12px 22px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.finder input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px rgba(209,165,119,.25)}
+.finder output{font-size:20px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
+.chips a{display:inline-flex;align-items:center;gap:10px;padding:8px 10px 8px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:20px;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.chips a:hover{border-color:var(--gold);background:#fff8ec;transform:translateY(-2px)}
+.chips a .n{min-width:32px;height:32px;padding:0 8px;border-radius:999px;background:var(--mist);color:var(--sky);font-size:20px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
+.chips li[hidden]{display:none}
+.chips .none{font-size:20px;color:var(--muted)}
+.scene-photo{position:sticky;top:calc(var(--head) + 24px);margin:0}
+.scene-photo .ph{border-radius:28px;overflow:hidden;aspect-ratio:555/600;background:#8fa678}
+.scene-photo img{width:100%;height:100%;object-fit:cover}
+.scene-photo figcaption{font-size:20px;color:var(--muted);margin-top:14px;line-height:1.6}
+.scene-photo blockquote{margin:0 0 20px;font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.7;padding-left:20px;border-left:3px solid var(--gold)}
+
+/* ---------- 今日一段＋隨緣一抽（深色） ---------- */
+.daily{background:linear-gradient(180deg,var(--deep),var(--night));color:#e6eefc;overflow:hidden}
+.daily canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.daily .wrap{position:relative}
+.daily .eyebrow{color:var(--gold-hi)}
+.daily .h2{color:#fff}
+.daily-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;margin-top:48px;align-items:start}
+.scroll-card{background:linear-gradient(180deg,#fffdf6,#fbf3e2);color:#2b2a26;border-radius:28px;padding:44px 46px 36px;position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.scroll-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(209,165,119,.55);border-radius:20px;pointer-events:none}
+.date-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:20px;color:var(--gold-deep);font-weight:700}
+.scen-tag{display:inline-block;background:var(--deep);color:#fbe7b8;border-radius:999px;padding:2px 16px;font-size:20px;font-weight:700}
+.quote{font-family:var(--serif);font-size:24px;line-height:2;margin:22px 0 0;white-space:pre-line;color:#26251f}
+.quote.clamp{max-height:calc(2em * 9);overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.src{font-size:20px;color:var(--gold-deep);margin:18px 0 0;font-weight:700}
+.card-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.card-acts .btn{min-height:52px;font-size:20px;padding:8px 24px}
+.draw-card{background:rgba(255,255,255,.06);border:1px solid rgba(243,207,122,.35);border-radius:28px;padding:36px;backdrop-filter:blur(6px)}
+.draw-card h3{font-family:var(--serif);font-size:34px;color:#fff;margin:0}
+.draw-card p.hint{font-size:20px;color:#c4d3ee;margin:8px 0 18px}
+.draw-out{background:rgba(6,17,46,.55);border-radius:20px;padding:24px 26px;position:relative}
+.draw-out .quote{color:#f2ecdc;font-size:22px;margin-top:12px;max-height:calc(2em * 6);overflow:hidden;-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+.draw-out .src{color:var(--gold-hi)}
+.draw-out[aria-busy="true"]>*:not(.busy){opacity:.2}
+.busy{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:10px;font-size:20px;color:var(--gold-hi)}
+.draw-out[aria-busy="true"] .busy{display:grid}
+/* ㉘ 會動的小圖示 */
+.ul-i{width:var(--ul-size,44px);height:var(--ul-size,44px);stroke-width:var(--ul-stroke,1.6);overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round}
+.ul-i *{transform-box:view-box;transform-origin:12px 12px}
+.ul-spin .ring{animation:ulspin calc(1.1s / var(--ul-speed,1)) linear infinite;animation-play-state:var(--ul-play,running);stroke-dasharray:44 20}
+.ul-spin .petal{animation:ulpulse calc(1.1s / var(--ul-speed,1)) ease-in-out infinite;animation-play-state:var(--ul-play,running)}
+@keyframes ulspin{to{transform:rotate(360deg)}}
+@keyframes ulpulse{50%{transform:scale(.7);opacity:.5}}
+.draw-btn{margin-top:20px;width:100%}
+/* ⑩ 跑馬燈＋③ */
+.sources{margin-top:72px;border-top:1px solid rgba(243,207,122,.25);padding-top:36px}
+.sources-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:22px;color:#e6eefc}
+.sources-head b{font-family:var(--serif);font-size:48px;color:var(--gold-hi);line-height:1}
+.marquee{overflow:hidden;margin-top:22px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite paused}
+.marquee.run .marquee-track{animation-play-state:running}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track>span{flex:none;font-size:20px;padding:8px 20px;border-radius:999px;border:1px solid rgba(243,207,122,.4);color:#f6e3b8;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- 認識法輪大法 ---------- */
+.about{background:linear-gradient(180deg,var(--mist),#fff);overflow:hidden}
+.about::before{content:"";position:absolute;inset:0 0 auto;height:260px;background:url(images/sky-clouds.webp) center top/cover;opacity:.35;transform:scaleY(-1);pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.about .wrap{position:relative}
+.about-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.about-banner{border-radius:28px;overflow:hidden;aspect-ratio:960/300;background:#5d98dd;box-shadow:0 24px 60px rgba(45,111,210,.25)}
+.about-banner img{width:100%;height:100%;object-fit:cover}
+.logo-chip{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--sky),var(--azure));border-radius:20px;padding:10px 22px;margin-bottom:18px}
+.logo-chip img{width:170px;height:auto;aspect-ratio:370/150}
+.about blockquote{margin:22px 0 0;font-size:22px;color:var(--text)}
+.about blockquote p{margin:0 0 14px}
+.about cite{font-size:20px;color:var(--muted);font-style:normal}
+.about cite a{color:var(--sky);font-weight:700}
+.zhen{display:flex;gap:16px;margin:32px 0 0}
+.zhen span{font-family:var(--serif);font-weight:900;font-size:44px;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;color:var(--gold-deep);
+  background:radial-gradient(circle at 35% 30%,#fff,#fbefd9);box-shadow:0 0 0 1px rgba(209,165,119,.6),0 10px 24px rgba(154,107,47,.15)}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:120px;gap:16px;margin-top:64px}
+.mosaic figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--c,#b9c9d8)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;font-size:20px;color:#fff;background:rgba(6,17,46,.62);padding:2px 14px;border-radius:999px}
+.m1{grid-column:span 7;grid-row:span 3}.m2{grid-column:span 5;grid-row:span 3}
+.m3{grid-column:span 4;grid-row:span 2}.m4{grid-column:span 4;grid-row:span 2}.m5{grid-column:span 4;grid-row:span 2}
+
+/* ---------- 開始學法 ---------- */
+.start{background:linear-gradient(180deg,#fff,var(--mist));padding-bottom:90px}
+.start-head{text-align:center;max-width:820px;margin:0 auto 48px}
+.start-head .lead{margin-inline:auto}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin:0 auto}
+.choice{position:relative;display:block;text-decoration:none;background:#fff;border-radius:32px;padding:40px 36px 34px;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(28,47,74,.08);
+  transition:transform .25s var(--ease),box-shadow .25s;overflow:hidden}
+.choice::after{content:"";position:absolute;inset:auto -20% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(243,207,122,.28),transparent)}
+.choice:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--gold),0 26px 60px rgba(28,47,74,.14)}
+.choice.recommended{box-shadow:0 0 0 3px var(--gold),0 26px 60px rgba(154,107,47,.18)}
+.choice .badge{top:22px;right:22px;background:var(--gold-hi);color:#3a2705;box-shadow:none}
+.choice svg{width:64px;height:64px;fill:var(--sky)}
+.choice h3{font-family:var(--serif);font-size:38px;color:var(--ink);margin:14px 0 6px;letter-spacing:.14em}
+.choice p{font-size:20px;color:var(--muted);margin:0}
+.choice .btn{margin-top:22px}
+
+/* ---------- 頁尾 ---------- */
+.foot{background:var(--night);color:#cfdcf2;padding:56px 0 64px;font-size:20px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:#f3cf7a;font-weight:700}
+.foot .bigname{font-family:var(--serif);font-weight:900;font-size:40px;color:#fff;letter-spacing:.2em;margin:0 0 8px}
+
+/* ---------- ⑲ 段落圓點、㊿ 呼吸按鈕、⑤ 簡報筆 ---------- */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px}
+.dots a{position:relative;display:block;width:8px;height:8px;border-radius:99px;background:rgba(120,140,170,.55);transition:height .3s,background .3s}
+.dots a.on{height:22px;background:var(--gold)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:20px;padding:2px 12px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+.pulse-wrap{position:fixed;right:24px;bottom:24px;z-index:55;display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .3s,transform .3s}
+.pulse-wrap.show{opacity:1;pointer-events:auto;transform:none}
+.pulse-btn{width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(180deg,#f8dd96,#e2ae55);color:#3a2705;font-size:20px;font-weight:900;cursor:pointer;animation:ring 2.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,169,63,.75)}70%{box-shadow:0 0 0 22px rgba(232,169,63,0)}100%{box-shadow:0 0 0 0 rgba(232,169,63,0)}}
+.pulse-tip{background:#fff;color:var(--ink);font-size:20px;padding:6px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.15);opacity:0;transform:translateX(10px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.pulse-tip.on{opacity:1;transform:none}
+.presenter{position:fixed;left:20px;bottom:24px;z-index:55;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s}
+.presenter.show{opacity:1;pointer-events:auto}
+.presenter button{font:inherit;font-size:20px;min-height:48px;padding:4px 16px;border-radius:999px;border:1px solid rgba(28,47,74,.18);background:rgba(255,255,255,.88);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px)}
+.presenter button:hover{border-color:var(--gold)}
+
+/* ---------- ⑫ 簾幕、⑬ 取景器開場 ---------- */
+.curtain{visibility:hidden;position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,var(--deep),var(--sky));transform:translateY(100%);pointer-events:none;display:grid;place-items:center}
+.curtain b{font-family:var(--serif);font-size:44px;color:var(--gold-hi);letter-spacing:.3em}
+.opening{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-items:center;animation:opUp .7s 2.2s cubic-bezier(.645,.045,.355,1) forwards}
+.opening .vf{position:relative;width:min(560px,80vw);aspect-ratio:16/9;display:grid;place-items:center}
+.opening .vf i{position:absolute;width:44px;height:44px;border:3px solid var(--gold-hi);opacity:0;animation:vfIn .4s .1s forwards}
+.opening .vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.opening .vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.opening .vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.opening .vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.opening .word{font-family:var(--serif);font-weight:900;font-size:clamp(52px,8vw,96px);letter-spacing:.2em;text-indent:.2em;color:var(--gold-hi);animation:focus .9s .35s both}
+.opening .lock{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold-hi);opacity:0;animation:lock .8s 1.2s ease-out}
+.opening .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .35s 1.75s}
+.opening .skip{position:absolute;right:24px;bottom:24px;font:inherit;font-size:20px;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+@keyframes vfIn{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+@keyframes focus{from{transform:scale(1.1);filter:blur(22px);opacity:.2}to{transform:none;filter:blur(0);opacity:1}}
+@keyframes lock{from{opacity:.9;transform:scale(.55)}to{opacity:0;transform:scale(3.8)}}
+@keyframes flash{50%{opacity:.16}}
+@keyframes opUp{to{transform:translateY(-100%);visibility:hidden}}
+
+/* ---------- 圖片防跳版 ⑭ ---------- */
+.js img.fade{opacity:0;transition:opacity .6s}
+.js img.fade.ok{opacity:1}
+
+/* ---------- 響應 ---------- */
+@media (max-width:1100px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:fixed;top:var(--head);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#fff;color:var(--ink);padding:14px 20px 22px;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+  .menu.open a{font-size:22px;padding:12px 16px}
+  .menu.open .cta{margin:8px 0 0;text-align:center}
+  .ways-head,.ways-body,.scenes-grid,.daily-grid,.about-top{grid-template-columns:1fr}
+  .morph{position:relative;top:0;max-width:520px;width:100%;margin-inline:auto}
+  .scene-photo{position:relative;top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+}
+@media (max-width:900px){.dots{display:none}}
 @media (max-width:700px){
-  #wrap{padding:44px 18px 40px}
-  h1{font-size:46px}
-  .cards{display:flex;flex-direction:column;gap:18px}
+  :root{--head:68px}
+  .wrap{width:calc(100% - 36px)}
+  .brand{font-size:26px}
+  .sec{padding:84px 0}
+  .counts b{font-size:34px}
+  .way{grid-template-columns:96px minmax(0,1fr);padding:12px 16px 12px 12px;gap:16px}
+  .way .ph{width:96px}
+  .way .go{grid-column:2}
+  .way h3{font-size:26px}
+  .scene-photo{grid-template-columns:1fr}
+  .scroll-card{padding:32px 24px 28px}
+  .draw-card{padding:24px}
+  .choices{grid-template-columns:1fr}
   .choice.recommended{order:-1}
-  .choice{padding:30px 22px 26px}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+  .m1{grid-column:span 2;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}.m3,.m4,.m5{grid-column:span 1;grid-row:span 1}
+  .m5{grid-column:span 2}
+  .foot .wrap{grid-template-columns:1fr}
+  .presenter{display:none}
+  .zhen span{width:72px;height:72px;font-size:36px}
+}
+@media (max-width:560px){
+  body{word-break:normal;overflow-wrap:anywhere}
+  .hero-cta .btn{width:100%}
+  .globe-hint{display:none}
+  .tagline{font-size:20px;letter-spacing:0}
+  .chips.short li[data-k]:nth-child(n+13){display:none}
+}
+.more-chips{display:none;margin-top:18px}
+@media (max-width:560px){.more-chips{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rise{opacity:1;clip-path:none;transform:none}
+  .opening{display:none}
+  .js .tagline.typing .ch{opacity:1}
 }
 </style>
 </head>
 <body>
-<canvas id="flowCanvas"></canvas>
-<div id="wrap">
-  <div class="kicker">情境學法 ・ 隨緣一抽 ・ 經文檢索</div>
-  <h1>法輪大法・比學比修</h1>
-  <div class="sub">遇到情境，看師父在經書裡怎麼指導</div>
-  <div class="counts">已收錄 93 段經文 ・ 62 個情境</div>
-  <div class="ask">請選擇您要用的版本</div>
-  <p class="recommend" id="recommend"></p>
-  <div id="continueBox">
-    <div class="t" id="continueText"></div>
-    <a class="continue-btn" id="continueBtn" href="#">直接進入</a>
+<a class="sr-only" href="#ways">跳到主要內容</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap">
+    <a class="brand" id="brandTop" href="#"><i aria-hidden="true"></i>比學比修</a>
+    <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#ways" data-curtain>五種學法</a></li>
+      <li><a href="#scenes" data-curtain>情境</a></li>
+      <li><a href="#daily" data-curtain>今日一段</a></li>
+      <li><a href="#about" data-curtain>認識大法</a></li>
+      <li><a class="cta" href="#start" data-curtain>開始學法</a></li>
+    </ul>
   </div>
-  <div class="cards">
-    <a class="choice" id="choiceWeb" href="web.html">
-      <span class="badge">推薦</span>
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg></div>
-      <div class="name">網頁版</div>
-      <div class="desc">大畫面、寬版面，左邊情境導覽、右邊讀經文，適合電腦與平板。</div>
-      <span class="go">進入網頁版</span>
-    </a>
-    <a class="choice" id="choiceMobile" href="mobile.html">
-      <span class="badge">推薦</span>
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm3 14.5h4V21h-4v-1.5z"/></svg></div>
-      <div class="name">手機版</div>
-      <div class="desc">手機 App 介面，底部五格導覽，單手操作，適合手機隨身學法。</div>
-      <span class="go">進入手機版</span>
-    </a>
+</header>
+
+<main>
+<section class="hero" id="top" data-nav="首頁">
+  <div class="hero-frame" id="heroFrame" aria-hidden="true"><div class="stars"></div></div>
+  <div class="wrap hero-in">
+    <p class="kicker">法輪大法經書・情境學法</p>
+    <div class="globe-box" id="globeBox">
+      <canvas id="globe" aria-label="光點地球：每一顆光點是一個情境，點一下就去讀" role="img"></canvas>
+      <h1 class="globe-title" aria-label="比學比修"><span>比學</span><span>比修</span></h1>
+      <div class="globe-tip" id="globeTip"></div>
+      <div class="globe-hint" aria-hidden="true">每顆光點是一個情境，靠近點一下就去讀</div>
+    </div>
+    <p class="tagline" id="tagline">遇到情境，看師父在經書裡怎麼指導</p>
+    <ul class="counts" id="counts">
+      <li><b data-roll="93" style="--stat:0">93</b>段經文</li>
+      <li><b data-roll="67" style="--stat:1">67</b>個情境</li>
+      <li><b data-roll="26" style="--stat:2">26</b>處出處</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-gold pick" id="heroWeb" data-ver="web" href="https://falun-dafa-books.bymyway.com/web.html"><span class="badge">推薦</span>進入網頁版</a>
+      <a class="btn btn-ghost pick" id="heroMobile" data-ver="mobile" href="https://falun-dafa-books.bymyway.com/mobile.html"><span class="badge">推薦</span>進入手機版</a>
+    </div>
+    <p class="last-pick" id="lastPick" hidden></p>
   </div>
-  <footer>本網頁由 Muse AI 製作</footer>
-</div>
+</section>
+
+<section class="sec ways" id="ways" data-nav="五種學法">
+  <div class="wrap">
+    <div class="ways-head grid-min">
+      <div>
+        <p class="eyebrow rise">五種學法</p>
+        <h2 class="h2 rise">心裡有事的時候，<br><em>從這五個門</em>進去讀</h2>
+      </div>
+      <p class="lead rise">每一段經文都標好情境和出處。不知道從哪裡讀起，就從眼前遇到的事開始。</p>
+    </div>
+    <div class="ways-body">
+      <div class="morph" id="morph">
+        <canvas id="morphCv" aria-hidden="true"></canvas>
+        <div class="morph-cap" aria-live="polite"><span id="morphName"><b>情境學法</b></span><span id="morphIdx">01／05</span></div>
+      </div>
+      <ol class="way-list" id="wayList">
+        <li><a class="way" data-glyph="情" data-page="scen" href="https://falun-dafa-books.bymyway.com/web.html#scen">
+          <div class="ph" style="--c:#7f9a6a"><img class="fade" src="images/meditate-lawn.webp" width="631" height="600" loading="lazy" decoding="async" alt="草地上盤腿打坐的煉功人"></div>
+          <div><h3><span class="num">01</span>情境學法</h3><p>遇到哪一種處境，就點那個情境，讀師父在經書裡的相關講法。</p></div>
+          <span class="go">去讀 →</span></a></li>
+        <li><a class="way" data-glyph="抽" data-page="random" href="https://falun-dafa-books.bymyway.com/web.html#random">
+          <div class="ph" style="--c:#6b7f5b"><img class="fade" src="images/hands-lotus.webp" width="676" height="600" loading="lazy" decoding="async" alt="雙手結印、閉目靜心的煉功人"></div>
+          <div><h3><span class="num">02</span>隨緣一抽</h3><p>心裡有事、不知從何讀起，就隨緣抽一段來讀。</p></div>
+          <span class="go">去抽 →</span></a></li>
+        <li><a class="way" data-glyph="檢" data-page="search" href="https://falun-dafa-books.bymyway.com/web.html#search">
+          <div class="ph" style="--c:#5d6e4a"><img class="fade" src="images/exercise-one.webp" width="683" height="600" loading="lazy" decoding="async" alt="閉目合十的兩位煉功人"></div>
+          <div><h3><span class="num">03</span>經文檢索</h3><p>記得其中幾個字，就能把整段經文找回來。</p></div>
+          <span class="go">去找 →</span></a></li>
+        <li><a class="way" data-glyph="日" data-page="daily" href="https://falun-dafa-books.bymyway.com/web.html#daily">
+          <div class="ph" style="--c:#a77f86"><img class="fade" src="images/cherry-blossom.webp" width="507" height="600" loading="lazy" decoding="async" alt="櫻花樹下打坐的煉功人"></div>
+          <div><h3><span class="num">04</span>每日一推</h3><p>每天一段，今天大家讀到的是同一段，明天自動換下一段。</p></div>
+          <span class="go">今日 →</span></a></li>
+        <li><a class="way" data-glyph="跡" data-page="foot" href="https://falun-dafa-books.bymyway.com/web.html#foot">
+          <div class="ph" style="--c:#6f8a5c"><img class="fade" src="images/meditate-rock.webp" width="638" height="600" loading="lazy" decoding="async" alt="林間岩石上打坐的煉功人"></div>
+          <div><h3><span class="num">05</span>學法足跡</h3><p>收錄到的情境逐一點亮，一眼看出經文涵蓋了哪些處境。</p></div>
+          <span class="go">看足跡 →</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec scenes" id="scenes" data-nav="情境">
+  <div class="wrap scenes-grid">
+    <div>
+      <p class="eyebrow rise">情境導覽</p>
+      <h2 class="h2 rise"><span class="js-scen-n">67</span> 個情境，<br><em>點一個</em>就開始讀</h2>
+      <div class="finder">
+        <label for="scenFind">找情境</label>
+        <input id="scenFind" type="search" placeholder="例如：學法、矛盾、病業" autocomplete="off">
+        <output id="scenOut" for="scenFind" aria-live="polite">共 67 個</output>
+      </div>
+      <ul class="chips short" id="chips"><li data-k="做決定想太多"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-1">做決定想太多<span class="n">1</span></a></li><li data-k="同修做錯、看別人不順眼"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-2">同修做錯、看別人不順眼<span class="n">1</span></a></li><li data-k="分不清自己的思想、被社會污染"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-3">分不清自己的思想、被社會污染<span class="n">1</span></a></li><li data-k="家人孩子管不了"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-4">家人孩子管不了<span class="n">1</span></a></li><li data-k="看電視手機、資訊污染"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-5">看電視手機、資訊污染<span class="n">3</span></a></li><li data-k="工作必須接觸常人資訊"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-6">工作必須接觸常人資訊<span class="n">1</span></a></li><li data-k="家庭壓力、學位與工作"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-7">家庭壓力、學位與工作<span class="n">1</span></a></li><li data-k="矛盾困難不公平時向內找"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-8">矛盾困難不公平時向內找<span class="n">1</span></a></li><li data-k="不精進、帶修不修"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-9">不精進、帶修不修<span class="n">3</span></a></li><li data-k="身體不舒服、消業"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-10">身體不舒服、消業<span class="n">1</span></a></li><li data-k="同修有魔難怎麼幫"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-11">同修有魔難怎麼幫<span class="n">1</span></a></li><li data-k="病業、求治病"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-12">病業、求治病<span class="n">1</span></a></li><li data-k="煉功身體反應"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-13">煉功身體反應<span class="n">1</span></a></li><li data-k="怕病、歡喜心、害怕心"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-14">怕病、歡喜心、害怕心<span class="n">1</span></a></li><li data-k="學法悟不到"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-15">學法悟不到<span class="n">1</span></a></li><li data-k="沒時間學法"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-16">沒時間學法<span class="n">3</span></a></li><li data-k="心結解不開、觀念放不下"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-17">心結解不開、觀念放不下<span class="n">1</span></a></li><li data-k="放不下錢工作慾望"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-18">放不下錢工作慾望<span class="n">1</span></a></li><li data-k="羨慕別人有錢有福"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-19">羨慕別人有錢有福<span class="n">1</span></a></li><li data-k="同修矛盾、心裡不平"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-20">同修矛盾、心裡不平<span class="n">1</span></a></li><li data-k="覺得修煉太難、忍不住"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-21">覺得修煉太難、忍不住<span class="n">1</span></a></li><li data-k="勸人學法、家人不修"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-22">勸人學法、家人不修<span class="n">1</span></a></li><li data-k="不重視學法"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-23">不重視學法<span class="n">3</span></a></li><li data-k="有人惹我、遇到麻煩事"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-24">有人惹我、遇到麻煩事<span class="n">1</span></a></li><li data-k="吃苦為什麼"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-25">吃苦為什麼<span class="n">2</span></a></li><li data-k="病業魔難"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-26">病業魔難<span class="n">3</span></a></li><li data-k="有求之心"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-27">有求之心<span class="n">2</span></a></li><li data-k="替人承擔業力"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-28">替人承擔業力<span class="n">1</span></a></li><li data-k="矛盾向內找"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-29">矛盾向內找<span class="n">3</span></a></li><li data-k="配合做事主意不同"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-30">配合做事主意不同<span class="n">1</span></a></li><li data-k="媒體與現代觀念"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-31">媒體與現代觀念<span class="n">5</span></a></li><li data-k="救度眾生"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-32">救度眾生<span class="n">3</span></a></li><li data-k="正念"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-33">正念<span class="n">2</span></a></li><li data-k="觀念轉變"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-34">觀念轉變<span class="n">1</span></a></li><li data-k="捨與守德"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-35">捨與守德<span class="n">1</span></a></li><li data-k="修煉是自己修"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-36">修煉是自己修<span class="n">1</span></a></li><li data-k="過關求消難"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-37">過關求消難<span class="n">1</span></a></li><li data-k="心性提高"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-38">心性提高<span class="n">2</span></a></li><li data-k="名利"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-39">名利<span class="n">1</span></a></li><li data-k="被罵被欺負"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-40">被罵被欺負<span class="n">3</span></a></li><li data-k="不長功"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-41">不長功<span class="n">1</span></a></li><li data-k="煉功與修心"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-42">煉功與修心<span class="n">1</span></a></li><li data-k="法大"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-43">法大<span class="n">1</span></a></li><li data-k="承受壓力"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-44">承受壓力<span class="n">1</span></a></li><li data-k="環境複雜"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-45">環境複雜<span class="n">2</span></a></li><li data-k="放不下利益"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-46">放不下利益<span class="n">1</span></a></li><li data-k="德"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-47">德<span class="n">1</span></a></li><li data-k="善"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-48">善<span class="n">1</span></a></li><li data-k="魔性"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-49">魔性<span class="n">1</span></a></li><li data-k="宗教與政治誤解"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-50">宗教與政治誤解<span class="n">2</span></a></li><li data-k="緣份與使命"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-51">緣份與使命<span class="n">1</span></a></li><li data-k="社會中修煉"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-52">社會中修煉<span class="n">1</span></a></li><li data-k="身體狀況"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-53">身體狀況<span class="n">1</span></a></li><li data-k="聽信胡言亂語"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-54">聽信胡言亂語<span class="n">1</span></a></li><li data-k="精進"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-55">精進<span class="n">1</span></a></li><li data-k="好人壞人標準"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-56">好人壞人標準<span class="n">1</span></a></li><li data-k="真善忍"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-57">真善忍<span class="n">1</span></a></li><li data-k="神傳文化"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-58">神傳文化<span class="n">1</span></a></li><li data-k="工作與學法"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-59">工作與學法<span class="n">1</span></a></li><li data-k="功能好奇"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-60">功能好奇<span class="n">1</span></a></li><li data-k="奮鬥改變命運"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-61">奮鬥改變命運<span class="n">1</span></a></li><li data-k="修煉改變人生"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-62">修煉改變人生<span class="n">1</span></a></li><li data-k="歷史身分好奇"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-63">歷史身分好奇<span class="n">1</span></a></li><li data-k="衝突不高興時向內找"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-64">衝突不高興時向內找<span class="n">1</span></a></li><li data-k="洪法方式"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-65">洪法方式<span class="n">1</span></a></li><li data-k="理性認識法"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-66">理性認識法<span class="n">1</span></a></li><li data-k="覺得事情是偶然"><a href="https://falun-dafa-books.bymyway.com/web.html#scen-67">覺得事情是偶然<span class="n">1</span></a></li><li class="none" hidden>找不到這個情境，換個字試試看，或到網頁版用「經文檢索」。</li></ul>
+      <button class="btn btn-line more-chips" id="moreChips" type="button" aria-controls="chips" aria-expanded="false">顯示全部 <span class="js-scen-n">67</span> 個情境</button>
+    </div>
+    <figure class="scene-photo">
+      <div class="ph"><img class="fade" src="images/exercise-two.webp" width="555" height="600" loading="lazy" decoding="async" alt="公園裡舉臂煉功的學員"></div>
+      <figcaption><blockquote>情境旁的數字，是這個情境已收錄的經文段數。</blockquote>網頁版左邊是情境導覽、右邊讀經文；手機版用底部五格切換。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec daily" id="daily" data-nav="今日一段">
+  <canvas class="fx" id="horizon" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow rise">每日一推・隨緣一抽</p>
+    <h2 class="h2 rise">今天，先讀<em style="color:var(--gold-hi)">這一段</em></h2>
+    <div class="daily-grid">
+      <article class="scroll-card" id="dailyCard"><div class="date-line"><span>2026 年 12 月 16 日（星期三）</span><span class="scen-tag">學法悟不到</span></div><div class="quote clamp">為甚麼這部法能夠起到那麼大的作用，能叫你知道那麼高的理哪？其實我告訴大家，一本書，就是普普通通常人中的一本書，幾張紙合在一起了，白紙黑字，它甚麼作用都不起。可是它能夠講出人類最淺顯的人類知道的道理，僅此而已。如果這部《轉法輪》的背後，沒有他的內涵在，也僅此而已。為甚麼你們一遍一遍的看《轉法輪》就能看到、悟到很高很高不同境界的那些理呢？就是因為每個字的背後都有無數的層層疊疊的佛、道、神，數不清有多少。我們在座的修的再高，你修的再高，將來你開了悟了，你都望不到邊。你說你按照這本書去修，你能修到多高吧。當你應該提高的時候，這個字的背後的佛、道、神全都看見了，你應該知道哪一層理，到了哪一層了，他就把這一個字，或者這一行字點給你他背後的真正內涵，你豁然間就明白了。實際上不是你聰明了，是他有意的點醒了你，你就明白了。那麼這裏邊有一個嚴格的要求，你不修煉到那個境界，你不達到那個境界，絕不能讓你知道這層理；當你知道這層理的時候，你已經在這個境界上了。</div><p class="src">出處：北美首屆法會講法</p><div class="card-acts"><button class="btn btn-line act-more" type="button">展開全文</button><a class="btn btn-navy" href="https://falun-dafa-books.bymyway.com/web.html#daily">到網頁版讀今日一段</a></div></article>
+      <div class="draw-card">
+        <h3>隨緣一抽</h3>
+        <p class="hint">按一下，從全部經文裡隨緣抽一段。</p>
+        <div class="draw-out" id="drawOut" aria-live="polite">
+          <div class="busy"><svg class="ul-i ul-spin" viewBox="0 0 24 24" role="img" aria-label="抽取中"><circle class="ring" cx="12" cy="12" r="10"/><path class="petal" d="M12 6c2 2.2 2 5.2 0 7.4C10 11.2 10 8.2 12 6zM6.5 13.5c2.9-.4 5 1.1 5.5 3.9-2.9.4-5-1.1-5.5-3.9zM17.5 13.5c-.5 2.8-2.6 4.3-5.5 3.9.5-2.8 2.6-4.3 5.5-3.9z"/></svg>抽取中</div>
+          <div class="draw-body"><span class="scen-tag">有求之心</span><div class="quote">過去宗教修煉，佛家講空，甚麼也不想，入空門；道家講無，甚麼也沒有，也不要，也不追求。煉功人講：有心煉功，無心得功。抱著一種無為的狀態修煉，只管修煉你的心性，你的層次就在突破，你該有的東西當然就有。你放不下，不就是執著心嗎？我們這裏一下子傳這麼高的法，當然對你的心性要求也是高的，所以不能抱著有求之心來學法。</div><p class="src">出處：《轉法輪》第二講</p><div class="card-acts"><a class="btn btn-gold" href="https://falun-dafa-books.bymyway.com/web.html#scen-27">讀這個情境的全部經文</a></div></div>
+        </div>
+        <button class="btn btn-gold draw-btn" id="drawBtn" type="button">再抽一段</button>
+      </div>
+    </div>
+    <div class="sources">
+      <p class="sources-head rise">經文出自 <b id="srcN" data-n="26">26</b> 處講法與經書，每段都標好出處</p>
+      <div class="marquee" id="marquee"><div class="marquee-track" id="mqTrack"><span>北美首屆法會講法</span><span>《轉法輪》〈第二講〉</span><span>《各地講法十四》〈大法洪傳二十五週年紐約法會講法〉</span><span>《轉法輪》〈第一講〉</span><span>《轉法輪》〈第九講〉</span><span>《各地講法十五》〈二零一八年華盛頓ＤＣ講法〉</span><span>《各地講法十五》〈大紀元新唐人媒體法會講法〉</span><span>《各地講法十五》〈二零一九年紐約法會講法〉</span><span>歐洲法會講法</span><span>再棒喝 【明慧網】</span><span>《精進要旨》〈溶於法中〉</span><span>《轉法輪》〈第六講〉</span><span>《各地講法十五》〈二零一八年新唐人與大紀元法會〉</span><span>《精進要旨》〈佛性與魔性〉</span><span>《精進要旨》〈大法金剛永純〉</span><span>正確對待師父家人 【明慧網】</span><span>《精進要旨三》〈致歐洲法會〉</span><span>《各地講法十一》〈二零一零年紐約法會講法〉</span><span>致台灣法會的賀詞 【明慧網】</span><span>《各地講法十四》〈二零一六年紐約法會講法〉</span><span>《轉法輪》〈第四講〉</span><span>《各地講法三》〈二零零三年美中法會講法〉</span><span>《各地講法一》〈新加坡佛學會成立典禮講法〉</span><span>《精進要旨》〈淺說善〉</span><span>《各地講法十五》〈飛天大學中國古典舞教學講法〉</span><span>《精進要旨》〈清醒〉</span><span aria-hidden="true">北美首屆法會講法</span><span aria-hidden="true">《轉法輪》〈第二講〉</span><span aria-hidden="true">《各地講法十四》〈大法洪傳二十五週年紐約法會講法〉</span><span aria-hidden="true">《轉法輪》〈第一講〉</span><span aria-hidden="true">《轉法輪》〈第九講〉</span><span aria-hidden="true">《各地講法十五》〈二零一八年華盛頓ＤＣ講法〉</span><span aria-hidden="true">《各地講法十五》〈大紀元新唐人媒體法會講法〉</span><span aria-hidden="true">《各地講法十五》〈二零一九年紐約法會講法〉</span><span aria-hidden="true">歐洲法會講法</span><span aria-hidden="true">再棒喝 【明慧網】</span><span aria-hidden="true">《精進要旨》〈溶於法中〉</span><span aria-hidden="true">《轉法輪》〈第六講〉</span><span aria-hidden="true">《各地講法十五》〈二零一八年新唐人與大紀元法會〉</span><span aria-hidden="true">《精進要旨》〈佛性與魔性〉</span><span aria-hidden="true">《精進要旨》〈大法金剛永純〉</span><span aria-hidden="true">正確對待師父家人 【明慧網】</span><span aria-hidden="true">《精進要旨三》〈致歐洲法會〉</span><span aria-hidden="true">《各地講法十一》〈二零一零年紐約法會講法〉</span><span aria-hidden="true">致台灣法會的賀詞 【明慧網】</span><span aria-hidden="true">《各地講法十四》〈二零一六年紐約法會講法〉</span><span aria-hidden="true">《轉法輪》〈第四講〉</span><span aria-hidden="true">《各地講法三》〈二零零三年美中法會講法〉</span><span aria-hidden="true">《各地講法一》〈新加坡佛學會成立典禮講法〉</span><span aria-hidden="true">《精進要旨》〈淺說善〉</span><span aria-hidden="true">《各地講法十五》〈飛天大學中國古典舞教學講法〉</span><span aria-hidden="true">《精進要旨》〈清醒〉</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about" data-nav="認識大法">
+  <div class="wrap">
+    <div class="about-top">
+      <div>
+        <div class="logo-chip"><img src="images/falundafa-logo.webp" width="370" height="150" alt="法輪大法 真善忍"></div>
+        <h2 class="h2 rise">法輪大法・<em>真善忍</em></h2>
+        <blockquote>
+          <p>法輪大法也稱法輪功，是由李洪志大師創編的佛家上乘修煉大法，以宇宙最高特性「真、善、忍」為根本指導，按照宇宙演化原理而修煉。</p>
+          <p>一九九二年五月十三日，李洪志大師首次向社會公開傳授法輪大法，短短幾年裏便吸引上億人修煉，出現了數不清的祛病健身、道德昇華的奇跡。</p>
+          <cite>摘自 <a href="https://big5.falundafa.org/" target="_blank" rel="noopener">法輪大法官方網站</a>・<a href="https://big5.falundafa.org/falun-dafa-books.html" target="_blank" rel="noopener">大法經書</a></cite>
+        </blockquote>
+        <div class="zhen" aria-hidden="true"><span>真</span><span>善</span><span>忍</span></div>
+      </div>
+      <div class="about-banner"><img class="fade" src="images/books-sky.webp" width="960" height="300" loading="lazy" decoding="async" alt="《轉法輪》中文版與英文版，藍天白雲背景"></div>
+    </div>
+    <div class="mosaic">
+      <figure class="m1" style="--c:#c9a53c"><img style="object-position:50% 85%" class="fade" src="images/taipei-formation.webp" width="901" height="600" loading="lazy" decoding="async" alt="學員在廣場排出「法輪大法好」字樣"><figcaption>排字「法輪大法好」</figcaption></figure>
+      <figure class="m2" style="--c:#9aa3a8"><img class="fade" src="images/practice-guangzhou.webp" width="637" height="600" loading="lazy" decoding="async" alt="廣場上的大型集體煉功"><figcaption>集體煉功</figcaption></figure>
+      <figure class="m3" style="--c:#5f8a49"><img class="fade" src="images/park-group.webp" width="315" height="300" loading="lazy" decoding="async" alt="公園草地上集體打坐"><figcaption>公園煉功點</figcaption></figure>
+      <figure class="m4" style="--c:#6d7b4e"><img class="fade" src="images/park-pair.webp" width="309" height="300" loading="lazy" decoding="async" alt="兩位學員在湖邊打坐"><figcaption>打坐</figcaption></figure>
+      <figure class="m5" style="--c:#7aa6cf"><img class="fade" src="images/meditate-sea.webp" width="506" height="600" loading="lazy" decoding="async" alt="海邊岩石上打坐的學員"><figcaption>海邊靜心</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec start" id="start" data-nav="開始學法">
+  <div class="wrap">
+    <div class="start-head">
+      <p class="eyebrow rise">開始學法</p>
+      <h2 class="h2 rise">選一個<em>順手</em>的版本</h2>
+      <p class="lead" id="recommendText">您現在用的是大畫面，推薦網頁版；也可以自由選手機版。</p>
+    </div>
+    <div class="choices">
+      <a class="choice pick" id="choiceWeb" data-ver="web" href="https://falun-dafa-books.bymyway.com/web.html">
+        <span class="badge">推薦</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/></svg>
+        <h3>網頁版</h3>
+        <p>大畫面、寬版面，左邊情境導覽、右邊讀經文，適合電腦與平板。</p>
+        <span class="btn btn-navy">進入網頁版</span>
+      </a>
+      <a class="choice pick" id="choiceMobile" data-ver="mobile" href="https://falun-dafa-books.bymyway.com/mobile.html">
+        <span class="badge">推薦</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm3 14.5h4V21h-4v-1.5z"/></svg>
+        <h3>手機版</h3>
+        <p>手機 App 介面，底部五格導覽，單手操作，適合隨身學法。</p>
+        <span class="btn btn-navy">進入手機版</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="bigname">比學比修</p>
+      <ul>
+        <li>本網頁由 TAVA AI 製作（<a href="https://www.tava-ai.com/" target="_blank" rel="noopener">tava-ai.com</a>）</li>
+        <li>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></li>
+        <li>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></li>
+        <li><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></li>
+      </ul>
+    </div>
+    <p style="margin:0">法輪大法官方網站：<a href="https://big5.falundafa.org/" target="_blank" rel="noopener">big5.falundafa.org</a></p>
+  </div>
+</footer>
+
+<nav class="dots" id="dots" aria-label="段落導覽"></nav>
+<div class="pulse-wrap" id="pulseWrap"><span class="pulse-tip" id="pulseTip">回到最上面</span><button class="pulse-btn" id="pulseBtn" aria-label="回到頂端">↑</button></div>
+<div class="presenter" id="presenter" aria-label="簡報筆模式"><button type="button" data-step="-1">上一站</button><button type="button" data-step="1">下一站</button></div>
+<div class="curtain" id="curtain" aria-hidden="true"><b>比學比修</b></div>
+
+<script src="data.js"></script>
 <script>
 (function(){
-  var isMobile = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 700;
-  var rec = isMobile ? 'mobile' : 'web';
-  document.getElementById(isMobile ? 'choiceMobile' : 'choiceWeb').classList.add('recommended');
-  document.getElementById('recommend').textContent = isMobile
-    ? '您現在用的是手機畫面，推薦手機版；也可以自由選網頁版。'
-    : '您現在用的是大畫面，推薦網頁版；也可以自由選手機版。';
-  var saved = localStorage.getItem('bxbx-version');
-  if(saved === 'web' || saved === 'mobile'){
-    var box = document.getElementById('continueBox');
-    box.style.display = 'block';
-    document.getElementById('continueText').textContent =
-      '您上次選的是' + (saved === 'web' ? '網頁版' : '手機版') + '，可以直接進入，或在下方重新選擇。';
-    var btn = document.getElementById('continueBtn');
-    btn.href = saved === 'web' ? 'web.html' : 'mobile.html';
-    btn.textContent = '直接進入' + (saved === 'web' ? '網頁版' : '手機版');
-  }
-  document.getElementById('choiceWeb').addEventListener('click', function(){
-    localStorage.setItem('bxbx-version','web'); });
-  document.getElementById('choiceMobile').addEventListener('click', function(){
-    localStorage.setItem('bxbx-version','mobile'); });
-  var cv = document.getElementById('flowCanvas'), ctx = cv.getContext('2d');
-  var W, H, parts = [], running = true;
-  function resize(){
-    W = cv.width = innerWidth; H = cv.height = innerHeight;
-    var n = Math.min(90, Math.floor(W*H/16000));
-    parts = [];
-    for(var i=0;i<n;i++) parts.push({x:Math.random()*W,y:Math.random()*H,
-      vx:.3+Math.random()*.7,vy:(Math.random()-.5)*.4,r:1+Math.random()*2.2,
-      hue:Math.random()<.6?'255,217,77':'140,190,255'});
-  }
-  resize(); addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', function(){ running = !document.hidden; });
-  (function loop(){
-    requestAnimationFrame(loop);
-    if(!running) return;
-    ctx.clearRect(0,0,W,H);
-    parts.forEach(function(p){
-      p.x += p.vx; p.y += p.vy + Math.sin(p.x*.01)*.25;
-      if(p.x > W+10){ p.x = -10; p.y = Math.random()*H; }
-      if(p.y < -10) p.y = H+10; if(p.y > H+10) p.y = -10;
-      var g = ctx.createLinearGradient(p.x-46,p.y,p.x,p.y);
-      g.addColorStop(0,'rgba('+p.hue+',0)'); g.addColorStop(1,'rgba('+p.hue+',.85)');
-      ctx.strokeStyle = g; ctx.lineWidth = p.r; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(p.x-46,p.y); ctx.lineTo(p.x,p.y); ctx.stroke();
-    });
-  })();
+'use strict';
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SITE = 'https://falun-dafa-books.bymyway.com/';
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc = function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var phone = function(){return innerWidth<=768};
+var slow = function(){var c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||'')))};
+var DATA = window.BXBX_DATA;
+var isMobile = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 700;
+var VER = isMobile ? 'mobile' : 'web';
+var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var page = function(ver){return SITE + (ver==='mobile'?'mobile.html':'web.html')};
+
+/* ⑬ 取景器開場（同一個瀏覽器分頁只播一次，可跳過） */
+(function(){
+  var seen=false;try{seen=sessionStorage.getItem('bxbxOpen')==='1'}catch(e){}
+  if(REDUCE||seen)return;
+  try{sessionStorage.setItem('bxbxOpen','1')}catch(e){}
+  var o=document.createElement('div');o.className='opening';o.setAttribute('aria-hidden','true');
+  o.innerHTML='<div class="vf"><i></i><i></i><i></i><i></i><div class="word">比學比修</div><span class="lock"></span></div><span class="flash"></span><button class="skip" type="button">跳過</button>';
+  document.body.appendChild(o);
+  var done=function(){if(o.parentNode)o.parentNode.removeChild(o)};
+  o.querySelector('.skip').addEventListener('click',done);
+  setTimeout(done,3000);
 })();
+
+/* ⑥ 資料渲染：首頁內容由資料物件產生（HTML 裡已先寫好同一份內容） */
+function segsOf(n){return DATA.segments.filter(function(s){return s.scen===n})}
+function srcName(s){var x=s.source||{};return x.verified&&x.display?x.display:s.label}
+function bookCount(){var m={};DATA.segments.forEach(function(s){var t=s.source&&s.source.title;if(t)m[t]=1});return Object.keys(m).length}
+function renderChips(){
+  var ul=$('#chips');
+  ul.innerHTML=DATA.scenarios.map(function(name,i){var c=segsOf(i+1).length;
+    return '<li data-k="'+esc(name)+'"><a href="'+page(VER)+'#scen-'+(i+1)+'">'+esc(name)+'<span class="n">'+c+'</span></a></li>'}).join('')+'<li class="none" hidden>找不到這個情境，換個字試試看，或到網頁版用「經文檢索」。</li>';
+}
+function cardInner(seg,opts){
+  var long=seg.text.length>300;
+  return (opts.date?'<div class="date-line"><span>'+opts.date+'</span><span class="scen-tag">'+esc(seg.label)+'</span></div>':'<span class="scen-tag">'+esc(seg.label)+'</span>')
+    +'<div class="quote'+(long&&opts.clamp?' clamp':'')+'">'+esc(seg.text)+'</div>'
+    +'<p class="src">出處：'+esc(srcName(seg))+'</p>'
+    +(opts.acts?'<div class="card-acts">'+(long&&opts.clamp?'<button class="btn btn-line act-more" type="button">展開全文</button>':'')
+      +'<a class="btn btn-navy" href="'+page(VER)+'#'+opts.acts+'">'+opts.actLabel+'</a></div>':'');
+}
+function todaySeg(){
+  var now=new Date(),seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+  return DATA.segments[seed%DATA.segments.length];
+}
+function renderDaily(){
+  var now=new Date(),week='日一二三四五六'[now.getDay()],seg=todaySeg();
+  var card=$('#dailyCard');
+  card.innerHTML=cardInner(seg,{date:now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日（星期'+week+'）',clamp:true,acts:'daily',actLabel:'到'+(VER==='mobile'?'手機版':'網頁版')+'讀今日一段'});
+  bindMore(card);
+}
+function bindMore(root){$$('.act-more',root).forEach(function(b){b.onclick=function(){var q=root.querySelector('.quote');var open=q.classList.toggle('clamp');b.textContent=open?'展開全文':'收起'}})}
+function setCounts(){
+  var v={0:DATA.segments.length,1:DATA.scenarios.length,2:bookCount()};
+  $$('#counts b').forEach(function(b,i){if(+b.dataset.roll!==v[i]){b.dataset.roll=v[i];buildRoller(b)}});
+  $$('.js-scen-n').forEach(function(e){e.textContent=DATA.scenarios.length});
+  var sn=$('#srcN');sn.dataset.n=v[2];sn.textContent=v[2];
+  $('#scenOut').textContent='共 '+DATA.scenarios.length+' 個';
+}
+function renderMarquee(){
+  var m={};DATA.segments.forEach(function(s){var t=s.source&&s.source.title;if(t)m[t]=(m[t]||0)+1});
+  var names=Object.keys(m).sort(function(a,b){return m[b]-m[a]});
+  var one=names.map(function(n){return '<span>'+esc(n)+'</span>'}).join('');
+  $('#mqTrack').innerHTML=one+one.replace(/<span>/g,'<span aria-hidden="true">');
+}
+
+/* ⑨ 滾輪數字 */
+function buildRoller(b){
+  var n=String(b.dataset.roll),stat=getComputedStyle(b).getPropertyValue('--stat')||0;
+  var col=''; for(var k=0;k<30;k++)col+='<i data-d="'+(k%10)+'"></i>';
+  b.innerHTML='<span class="sr-only">'+n+'</span>'+n.split('').map(function(d,p){
+    return '<span class="stat-digit" aria-hidden="true" style="--pos:'+p+'"><span style="--end:'+(20+ +d)+'">'+col+'</span></span>'}).join('');
+}
+function initRollers(){
+  var box=$('#counts');$$('#counts b').forEach(buildRoller);
+  if(REDUCE)return;
+  box.dataset.motion='ready';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){box.dataset.motion='running'})});
+}
+
+/* ③ 數字跳動 */
+function countUp(el){
+  if(REDUCE)return;
+  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();
+    var end=+el.dataset.n,t0=performance.now();
+    (function f(now){var k=Math.min(1,(now-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else el.textContent=end})(t0);
+  },{threshold:.35}).observe(el);
+}
+
+/* 隨緣一抽＋㉘ 抽取中圖示 */
+var lastDraw=-1;
+function draw(first){
+  var out=$('#drawOut'),body=$('.draw-body',out),i;
+  do{i=Math.floor(Math.random()*DATA.segments.length)}while(i===lastDraw&&DATA.segments.length>1);lastDraw=i;
+  var seg=DATA.segments[i];
+  var put=function(){body.innerHTML=cardInner(seg,{})+'<div class="card-acts"><a class="btn btn-gold" href="'+page(VER)+'#scen-'+seg.scen+'">讀這個情境的全部經文</a></div>';out.removeAttribute('aria-busy')};
+  if(first||REDUCE){put();return}
+  out.setAttribute('aria-busy','true');setTimeout(put,650);
+}
+
+/* 網頁版／手機版推薦與上次選擇 */
+function initVersion(){
+  ['heroWeb','choiceWeb'].forEach(function(id){$('#'+id).classList.toggle('recommended',VER==='web')});
+  ['heroMobile','choiceMobile'].forEach(function(id){$('#'+id).classList.toggle('recommended',VER==='mobile')});
+  $('#recommendText').textContent=isMobile?'您現在用的是手機畫面，推薦手機版；也可以自由選網頁版。':'您現在用的是大畫面，推薦網頁版；也可以自由選手機版。';
+  if(isMobile){var w=$('#heroWeb'),m=$('#heroMobile');m.classList.replace('btn-ghost','btn-gold');w.classList.replace('btn-gold','btn-ghost');m.parentNode.insertBefore(m,w)}
+  var saved=store.get('bxbx-version');
+  if(saved==='web'||saved==='mobile'){var lp=$('#lastPick');lp.hidden=false;
+    lp.innerHTML='您上次選的是'+(saved==='web'?'網頁版':'手機版')+'，<a href="'+page(saved)+'">直接進入'+(saved==='web'?'網頁版':'手機版')+' →</a>'}
+  $$('.pick').forEach(function(a){a.addEventListener('click',function(){store.set('bxbx-version',a.dataset.ver)})});
+  $$('.way').forEach(function(a){a.href=page(VER)+'#'+a.dataset.page});
+}
+
+/* 找情境 */
+function initFinder(){
+  var inp=$('#scenFind'),out=$('#scenOut');
+  var mb=$('#moreChips'),ul=$('#chips');mb.addEventListener('click',function(){var s=ul.classList.toggle('short');mb.setAttribute('aria-expanded',!s);mb.firstChild.nodeValue=s?'顯示全部 ':'收起，只看前 12 個 ';mb.querySelector('.js-scen-n').style.display=s?'':'none'});
+  inp.addEventListener('input',function(){var q=inp.value.trim(),n=0;if(q)ul.classList.remove('short');
+    $$('#chips li[data-k]').forEach(function(li){var hit=!q||li.dataset.k.indexOf(q)>-1;li.hidden=!hit;if(hit)n++});
+    $('#chips .none').hidden=n>0;out.textContent=q?'找到 '+n+' 個':'共 '+DATA.scenarios.length+' 個'});
+}
+
+/* 表頭：回頂、變色、漢堡 */
+function initHeader(){
+  var head=$('#siteHead'),menu=$('#menu'),bg=$('#burger');
+  var onS=function(){head.classList.toggle('solid',scrollY>innerHeight*.55)};onS();addEventListener('scroll',onS,{passive:true});
+  $('#brandTop').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:REDUCE?'auto':'smooth'});
+    setTimeout(function(){if(scrollY>2)scrollTo({top:0,behavior:'instant'})},700)});
+  var close=function(){menu.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.setAttribute('aria-label','開啟選單');if(scrollY<innerHeight*.55)head.classList.remove('solid')};
+  bg.addEventListener('click',function(){var o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'關閉選單':'開啟選單');if(o)head.classList.add('solid');else onS()});
+  $$('a',menu).forEach(function(a){a.addEventListener('click',close)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+}
+function headH(){return $('#siteHead').offsetHeight||80}
+function goTo(el,smooth){
+  var mt=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+  var top=scrollY+el.getBoundingClientRect().top-Math.max(headH(),mt);
+  scrollTo({top:Math.max(0,top),behavior:smooth&&!REDUCE?'smooth':'auto'});
+}
+
+/* ⑫ 簾幕轉場（表頭選單）＋ ㊻ 同頁連結平滑捲動 */
+var ctoken=0;
+function curtainTo(el){
+  var c=$('#curtain');if(REDUCE||!c.animate){goTo(el,false);return}c.style.visibility='visible';
+  var my=++ctoken,ez='cubic-bezier(.645,.045,.355,1)';
+  c.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:460,easing:ez,fill:'forwards'}).finished.then(function(){
+    if(my!==ctoken)return;goTo(el,false);
+    c.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:500,easing:ez,fill:'forwards'}).finished.then(function(){if(my===ctoken)c.style.visibility='hidden'});
+  });
+}
+function initAnchors(){
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.id==='brandTop'||a.hasAttribute('download')||a.target==='_blank')return;
+    var id=a.getAttribute('href').slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;
+    e.preventDefault();history.pushState(null,'','#'+id);
+    if(a.hasAttribute('data-curtain'))curtainTo(el);else goTo(el,true);
+  });
+  var fromHash=function(){var id=location.hash.slice(1);var el=id&&document.getElementById(id);if(el)goTo(el,false)};
+  if(location.hash){fromHash();setTimeout(fromHash,150)}
+  addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);
+}
+
+/* ⑪ 文字升起 */
+function initRise(){
+  var els=$$('.rise');if(REDUCE||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+}
+
+/* ⑭ 圖片清單防跳版：寬高與底色已寫在 HTML，載入後淡入 */
+function initImgs(){$$('img.fade').forEach(function(im){var ok=function(){im.classList.add('ok')};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',ok)}})}
+
+/* ⑲ 段落圓點＋㊿ 呼吸回頂按鈕 */
+function initDots(){
+  var secs=$$('main section[data-nav]'),nav=$('#dots');
+  nav.innerHTML=secs.map(function(s){return '<a href="#'+s.id+'"><span>'+s.dataset.nav+'</span></a>'}).join('');
+  var links=$$('a',nav);
+  var wrap=$('#pulseWrap'),tip=$('#pulseTip'),tipped=false;
+  var upd=function(){var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var show=scrollY>500;wrap.classList.toggle('show',show);$('#presenter').classList.toggle('show',show);
+    if(show&&!tipped){tipped=true;tip.classList.add('on');setTimeout(function(){tip.classList.remove('on')},3000)}};
+  upd();addEventListener('scroll',upd,{passive:true});
+  $('#pulseBtn').addEventListener('click',function(){scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})});
+}
+
+/* ⑤ 簡報筆模式：方向鍵／PageDown／空白鍵一站一站捲 */
+function initPresenter(){
+  var stops=function(){return $$('main section[data-nav]').map(function(s){return Math.max(0,s.getBoundingClientRect().top+scrollY-headH())})};
+  var anim=0;
+  var glide=function(to){cancelAnimationFrame(anim);if(REDUCE){scrollTo(0,to);return}
+    var from=scrollY,d=Math.min(1600,Math.max(600,Math.abs(to-from)*.6)),t0=performance.now();
+    var cio=function(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
+    (function f(now){var k=Math.min(1,(now-t0)/d);scrollTo(0,from+(to-from)*cio(k));if(k<1)anim=requestAnimationFrame(f)})(t0)};
+  var step=function(dir){var s=stops(),y=scrollY+2,i;
+    if(dir>0){for(i=0;i<s.length;i++)if(s[i]>y+4)return glide(s[i]);glide(document.documentElement.scrollHeight)}
+    else{for(i=s.length-1;i>=0;i--)if(s[i]<y-8)return glide(s[i]);glide(0)}};
+  addEventListener('keydown',function(e){
+    var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(t.tagName)))return;
+    if(e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)){e.preventDefault();step(1)}
+    else if(e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)){e.preventDefault();step(-1)}
+  });
+  var mx=null,my=null;addEventListener('mousemove',function(e){if(mx!==null&&Math.hypot(e.clientX-mx,e.clientY-my)>8)cancelAnimationFrame(anim);mx=e.clientX;my=e.clientY},{passive:true});
+  addEventListener('wheel',function(){cancelAnimationFrame(anim)},{passive:true});
+  $$('#presenter button').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.step)})});
+}
+
+/* ⑧ 捲動縮框：首屏背景往下捲縮成圓角卡片 */
+function initShrink(){
+  if(REDUCE)return;var f=$('#heroFrame'),cur=0,raf=0;
+  var tick=function(){raf=0;var W=innerWidth,inset=W<700?14:10,rad=W<700?22:18;
+    var goal=Math.min(1,scrollY/(innerHeight*1.55));goal=-(Math.cos(Math.PI*goal)-1)/2;
+    cur+=(goal-cur)*.18;var sx=1-cur*(1-Math.max((W-2*inset)/W,.94));
+    f.style.transform='scale('+sx+','+(1-cur*.04)+')';f.style.borderRadius=(cur*rad/sx)+'px';
+    if(Math.abs(goal-cur)>.001)raf=requestAnimationFrame(tick)};
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+}
+
+/* ㊹ 逐字打字＋跟著跑的閃爍游標 */
+function initTyping(){
+  var el=$('#tagline'),txt=el.textContent;if(REDUCE)return;
+  el.setAttribute('aria-label',txt);
+  el.innerHTML=txt.split('').map(function(c){return '<span class="ch" aria-hidden="true">'+c+'</span>'}).join('')+'<span class="caret" aria-hidden="true"></span>';
+  el.classList.add('typing');
+  var chs=$$('.ch',el),caret=$('.caret',el),i=0,pos=[];
+  var measure=function(){pos=chs.map(function(c){return [c.offsetLeft+c.offsetWidth+4,c.offsetTop]})};
+  var place=function(k){if(!pos[k])return;caret.style.setProperty('--cx',pos[k][0]+'px');caret.style.setProperty('--cy',pos[k][1]+'px')};
+  measure();addEventListener('resize',function(){measure();place(Math.max(0,i-1))});
+  var timer=setInterval(function(){if(i>=chs.length){clearInterval(timer);setTimeout(function(){caret.classList.add('out')},1600);return}
+    chs[i].classList.add('on');place(i);i++},50);
+}
+
+/* ㊼ 重特效會自己休息：共用舞台（看不到就停、分頁切走就停、手機隔幀畫） */
+function stage(cv,box,build,draw,opt){
+  opt=opt||{};var ctx=cv.getContext('2d'),raf=0,on=false,frame=0,still=REDUCE;
+  var S={ctx:ctx,W:0,H:0,x:-9999,y:-9999};
+  var loop=function(now){raf=0;if(!on||document.hidden)return;
+    if(document.querySelector('.menu.open')){raf=requestAnimationFrame(loop);return}
+    frame++;if(!((phone()||slow())&&frame%2))draw(S,now);
+    if(!still)raf=requestAnimationFrame(loop)};
+  var kick=function(){if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
+  var size=function(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S.W=r.width;S.H=r.height;
+    cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);build(S);draw(S,performance.now());kick()};
+  var move=function(e){var r=cv.getBoundingClientRect();S.x=e.clientX-r.left;S.y=e.clientY-r.top;if(opt.onMove)opt.onMove(S);if(still)draw(S,performance.now())};
+  (opt.target||cv).addEventListener('pointermove',move,{passive:true});
+  (opt.target||cv).addEventListener('pointerleave',function(){S.x=S.y=-9999;if(opt.onMove)opt.onMove(S)});
+  new IntersectionObserver(function(es){on=es[0].isIntersecting;kick()},{rootMargin:'100px 0px'}).observe(box);
+  document.addEventListener('visibilitychange',kick);
+  var w=innerWidth,t;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(size,150)});
+  size();
+  return S;
+}
+
+/* ㊽ 光點地球：每顆光點是一個情境，中央是「比學比修」 */
+function initGlobe(){
+  var cv=$('#globe'),box=$('#globeBox'),tip=$('#globeTip');
+  var unit=function(la,lo){la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]};
+  var lines=[],lo,la,i;
+  for(lo=0;lo<360;lo+=20){var l1=[];for(i=0;i<61;i++)l1.push(unit(-90+i*3,lo));lines.push(l1)}
+  for(la=-60;la<=60;la+=20){var l2=[];for(i=0;i<91;i++)l2.push(unit(la,i*4));lines.push(l2)}
+  var nodes=[],arcs=[],spin=0,tilt=-.34,last=0,hotNode=null;
+  var dot=function(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]};
+  var S=stage(cv,box,function(){
+    var n=phone()?20:34;nodes=[];
+    for(var k=0;k<n;k++){var y=1-k/(n-1)*2,r=Math.sqrt(1-y*y),a=k*2.39996;
+      var sc=Math.floor(k*DATA.scenarios.length/n)+1;
+      nodes.push({u:[Math.cos(a)*r,y,Math.sin(a)*r],hot:0,scen:sc,q:[0,0,0]})}
+    arcs=nodes.map(function(a,k){var near=nodes.map(function(b,j){return[j,dot(a.u,b.u)]}).filter(function(v){return v[0]!==k}).sort(function(p,q){return q[1]-p[1]});
+      var b=nodes[near[k%3][0]],om=Math.acos(Math.max(-1,Math.min(1,dot(a.u,b.u))));
+      return{a:a,b:b,om:om,t:Math.random(),sp:.15+Math.random()*.25}});
+  },function(S,now){
+    var c=S.ctx,W=S.W,H=S.H,R=Math.min(W,H)*.38,dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    var inside=S.x>-999,mx=inside?S.x/W-.5:0,my=inside?S.y/H-.5:0;
+    if(!REDUCE){spin+=(.18+mx*.9)*dt;tilt+=(-.34+my*.7-tilt)*.05}
+    var ca=Math.cos(spin),sa=Math.sin(spin),cb=Math.cos(tilt),sb=Math.sin(tilt);
+    var pr=function(u){var x=u[0]*ca+u[2]*sa,z=-u[0]*sa+u[2]*ca,y=u[1]*cb-z*sb,z2=u[1]*sb+z*cb,p=1/(1-z2*.18);return[W/2+x*R*p,H/2-y*R*p,z2]};
+    c.clearRect(0,0,W,H);
+    var g=c.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,R*1.25);g.addColorStop(0,'rgba(95,160,234,.20)');g.addColorStop(.75,'rgba(95,160,234,.08)');g.addColorStop(1,'rgba(95,160,234,0)');
+    c.fillStyle=g;c.beginPath();c.arc(W/2,H/2,R*1.25,0,7);c.fill();
+    c.lineWidth=1;
+    lines.forEach(function(l){var prev=pr(l[0]);for(var k=1;k<l.length;k++){var q=pr(l[k]);
+      c.strokeStyle='rgba(243,207,122,'+(q[2]>0?.26:.07)+')';c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(q[0],q[1]);c.stroke();prev=q}});
+    var at=function(A,t){var s=Math.sin(A.om)||1,p=Math.sin((1-t)*A.om)/s,q=Math.sin(t*A.om)/s,k=1+.17*Math.sin(Math.PI*t);
+      return pr([0,1,2].map(function(j){return(A.a.u[j]*p+A.b.u[j]*q)*k}))};
+    arcs.forEach(function(A){var z=(at(A,.5)[2]+1)/2,hot=Math.max(A.a.hot,A.b.hot);
+      c.strokeStyle='rgba(232,169,63,'+Math.min(1,.1+z*.55+hot*.4)+')';c.lineWidth=1.3+hot*1.5;c.beginPath();
+      for(var k=0;k<=24;k++){var q=at(A,k/24);k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke();
+      if(!REDUCE)A.t=(A.t+A.sp*dt)%1;var q2=at(A,A.t);c.fillStyle='rgba(255,241,201,'+(.15+(q2[2]+1)*.42)+')';c.beginPath();c.arc(q2[0],q2[1],2.6,0,7);c.fill()});
+    var best=null,bd=1e9;
+    nodes.forEach(function(n){var q=pr(n.u);n.q=q;var d=Math.hypot(q[0]-S.x,q[1]-S.y),want=d<120&&q[2]>-.2?1-d/120:0;n.hot+=(want-n.hot)*(REDUCE?1:.15);
+      if(q[2]>-.2&&d<bd){bd=d;best=n}
+      var a=.2+(q[2]+1)*.4,r=(2+q[2])*1.2+n.hot*5;
+      c.fillStyle='rgba(255,214,92,'+(a*.22+n.hot*.3)+')';c.beginPath();c.arc(q[0],q[1],r*3,0,7);c.fill();
+      c.fillStyle='rgba(255,241,201,'+Math.min(1,a+n.hot)+')';c.beginPath();c.arc(q[0],q[1],Math.max(1,r),0,7);c.fill()});
+    hotNode=bd<46?best:null;
+    if(hotNode){tip.textContent=DATA.scenarios[hotNode.scen-1]+'・'+segsOf(hotNode.scen).length+' 段';var hw=tip.offsetWidth/2+8,bl=box.getBoundingClientRect().left;tip.style.left=Math.max(hw-bl,Math.min(innerWidth-hw-bl,hotNode.q[0]))+'px';tip.style.top=hotNode.q[1]+'px';tip.classList.add('on');cv.style.cursor='pointer'}
+    else{tip.classList.remove('on');cv.style.cursor='crosshair'}
+  });
+  cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect();S.x=e.clientX-r.left;S.y=e.clientY-r.top;
+    var best=null,bd=46;nodes.forEach(function(n){var d=Math.hypot(n.q[0]-S.x,n.q[1]-S.y);if(n.q[2]>-.2&&d<bd){bd=d;best=n}});
+    if(best)location.href=page(VER)+'#scen-'+best.scen});
+}
+
+/* ㊸ 粒子變形成圖案：滑過哪一種學法，粒子就飛成那個字 */
+function initMorph(){
+  var box=$('#morph'),cv=$('#morphCv'),items=$$('#wayList .way'),N=(phone()||REDUCE)?420:900;
+  var sets=[],P=[],cur=-1,hover=false,auto=0,built=false,S=null;
+  var nameEl=$('#morphName'),idxEl=$('#morphIdx');
+  var sample=function(ch){var s=150,o=document.createElement('canvas');o.width=o.height=s;var x=o.getContext('2d');
+    x.fillStyle='#000';x.fillRect(0,0,s,s);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+    x.font='900 128px "Noto Serif TC","Songti TC",serif';x.fillText(ch,s/2,s/2+6);
+    var d=x.getImageData(0,0,s,s).data,pts=[];for(var yy=0;yy<s;yy+=2)for(var xx=0;xx<s;xx+=2)if(d[(yy*s+xx)*4]>128)pts.push([xx/s-.5,yy/s-.5]);return pts};
+  var show=function(i){if(i===cur)return;cur=i;items.forEach(function(a,k){a.classList.toggle('on',k===i)});
+    var a=items[i];nameEl.innerHTML='<b>'+a.querySelector('h3').textContent.replace(/^\d+/,'')+'</b>';idxEl.textContent='0'+(i+1)+'／0'+items.length;
+    var pts=sets[i];P.forEach(function(p,k){var q=pts[(k*7919)%pts.length];p.tx=q[0]+(Math.random()-.5)*.006;p.ty=q[1]+(Math.random()-.5)*.006})};
+  var build=function(){
+    sets=items.map(function(a){return sample(a.dataset.glyph)});
+    P=[];for(var k=0;k<N;k++)P.push({x:Math.random()-.5,y:Math.random()-.5,tx:0,ty:0,h:Math.random()});
+    S=stage(cv,box,function(){},function(S){var c=S.ctx,W=S.W,H=S.H,m=Math.min(W,H)*.78;c.clearRect(0,0,W,H);
+      P.forEach(function(p){if(!REDUCE){p.x+=(p.tx-p.x)*.08;p.y+=(p.ty-p.y)*.08}else{p.x=p.tx;p.y=p.ty}
+        var X=W/2+p.x*m,Y=H/2-H*.03+p.y*m,dx=X-S.x,dy=Y-S.y,d=Math.hypot(dx,dy);
+        if(d<70&&!REDUCE){p.x+=dx/d*.004;p.y+=dy/d*.004}
+        c.fillStyle=p.h<.7?'rgba(243,207,122,.9)':(p.h<.9?'rgba(255,246,222,.95)':'rgba(140,190,255,.9)');
+        c.fillRect(X-1.4,Y-1.4,2.8,2.8)})});
+    show(0);built=true;
+    var cycle=function(){clearInterval(auto);if(REDUCE)return;auto=setInterval(function(){if(!hover)show((cur+1)%items.length)},4000)};cycle();
+    items.forEach(function(a,k){a.addEventListener('pointerenter',function(){hover=true;show(k)});a.addEventListener('focus',function(){hover=true;show(k)});
+      a.addEventListener('pointerleave',function(){hover=false});a.addEventListener('blur',function(){hover=false})});
+  };
+  var go=function(){if(built)return;var fire=function(){(document.fonts&&document.fonts.load?document.fonts.load('900 128px "Noto Serif TC"','情抽檢日跡'):Promise.resolve()).then(build,build)};
+    (window.requestIdleCallback||function(f){setTimeout(f,200)})(fire)};
+  var lastAct=0;['pointerdown','scroll'].forEach(function(ev){addEventListener(ev,function(){lastAct=performance.now()},{passive:true})});
+  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();
+    (function wait(){if(performance.now()-lastAct<350)return setTimeout(wait,200);go()})()},{rootMargin:'300px 0px'}).observe(box);
+}
+
+/* ⑳ 頁首細線動畫（地平線）：深色「今日一段」背景 */
+function initHorizon(){
+  var cv=$('#horizon'),box=$('#daily');
+  stage(cv,box,function(){},function(S,now){var c=S.ctx,W=S.W,H=S.H,t=REDUCE?0:now/1000;c.clearRect(0,0,W,H);
+    var cx=W*.5,cy=H*1.55;
+    for(var k=0;k<9;k++){var r=H*(.75+k*.11);c.strokeStyle='rgba(243,207,122,'+(.05+k*.012)+')';c.lineWidth=1;c.beginPath();c.arc(cx,cy,r,Math.PI*1.08,Math.PI*1.92);c.stroke()}
+    var k2=6,r2=H*(.75+k2*.11),a=Math.PI*1.08+((t*.06)%1)*Math.PI*.84,x=cx+Math.cos(a)*r2,y=cy+Math.sin(a)*r2;
+    var g=c.createRadialGradient(x,y,0,x,y,26);g.addColorStop(0,'rgba(255,230,160,.95)');g.addColorStop(1,'rgba(255,230,160,0)');
+    c.fillStyle=g;c.beginPath();c.arc(x,y,26,0,7);c.fill();
+  },{target:box});
+}
+
+/* ⑩ 跑馬燈：進畫面才跑 */
+function initMarquee(){if(REDUCE)return;var m=$('#marquee');new IntersectionObserver(function(es){m.classList.toggle('run',es[0].isIntersecting)}).observe(m)}
+
+/* 讀線上最新資料（同一個網站上才讀得到；讀不到就用內建資料） */
+function cleanText(text){text=text.replace(/https?:\/\/\S+/g,'').replace(/\[\d+\]/g,'');
+  var TL=window.BXBX_TITLE_LINES||[];
+  return text.split('\n').filter(function(ln){var s=ln.trim().replace(/　/g,'').trim();return !/^《[^》]+》$/.test(s)&&TL.indexOf(s)<0})
+    .map(function(ln){return ln.replace(/^　+/,'').replace(/\s+$/,'')}).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function normalize(scr,scenes){var names=scenes.slice().sort(function(a,b){return a.order-b.order}).map(function(s){return s.name}),segs=[];
+  scr.forEach(function(r){if(r.dup_of)return;var body=cleanText(r.text||'');if(body.length<20)return;var src=r.source||{};
+    segs.push({id:r.id,label:r.scenes[0],scen:names.indexOf(r.scenes[0])+1,text:body,source:{display:src.display||null,title:src.title||null,verified:!!src.verified}})});
+  if(!names.length||!segs.length)throw new Error('empty');return{scenarios:names,segments:segs}}
+function refreshLive(){
+  if(location.hostname.indexOf('falun-dafa-books')<0||!window.fetch)return;
+  Promise.all([fetch('scriptures.json').then(function(r){if(!r.ok)throw 0;return r.json()}),fetch('scenes.json').then(function(r){if(!r.ok)throw 0;return r.json()})])
+    .then(function(v){DATA=normalize(v[0],v[1]);renderChips();renderDaily();renderMarquee();setCounts();initFinderRefresh()}).catch(function(){});
+}
+function initFinderRefresh(){var inp=$('#scenFind');if(inp.value)inp.dispatchEvent(new Event('input'))}
+
+/* 啟動 */
+renderChips();renderDaily();renderMarquee();draw(true);
+initVersion();initFinder();initHeader();initAnchors();initRise();initImgs();initDots();initPresenter();initShrink();
+initRollers();initTyping();countUp($('#srcN'));initMarquee();
+$('#drawBtn').addEventListener('click',function(){draw(false)});
+initGlobe();initHorizon();initMorph();
+refreshLive();
+})();
+
+/* 大樹網頁「不斷詞＋不留孤字」小程式（2026-11-30 軍師）
+   直接整段貼進 index.html 最後的 <script> 裡（不要外連）。CSS 另外要有：
+   .nw{white-space:nowrap}
+   做的事：網頁打開時，把「數字＋單位、括號來源、書名、引號短語、英文詞組」包成不換行，
+   再用瀏覽器中文斷詞把兩字以上的詞包成不換行（詞語不拆），再把每段文字的最後 4 個字（結尾是標點就 5 個）黏在一起，避免最後一行只剩一兩個字。 */
+(function () {
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body;
+  // 前置：flex／grid 的容器裡，每一段文字本來就是「一個項目」；後面會把文字切成很多小塊，會變成很多項目、中間多出間距。
+  // 所以先把這種容器底下的每段文字各包一層 span，保持原本「一段文字＝一個項目」。
+  root.querySelectorAll('*').forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  // 段尾防孤字：p、li、h1～h4、figcaption、dd、blockquote 的最後一個文字節點
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+  // 詞語不拆（2026-12-03 加）：用瀏覽器內建中文斷詞，在「詞與詞之間」放可換行位置（<wbr>），
+  // 並對該段文字開 word-break:keep-all（只在詞與詞之間換行），所以「音樂會」「協會」不會被行尾切成兩半。
+  // 不用包成不換行的 span（實測相鄰 span 會黏成一長串、手機畫面被撐破）。瀏覽器沒有 Intl.Segmenter 時自動略過。
+  if (window.Intl && Intl.Segmenter) {
+    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[\u4e00-\u9fff]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike && CJK.test(it.segment);
+        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
