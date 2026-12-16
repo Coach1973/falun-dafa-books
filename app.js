@@ -660,13 +660,13 @@ function cleanText(text){text=text.replace(/https?:\/\/\S+/g,'').replace(/\[\d+\
   return text.split('\n').filter(function(ln){var s=ln.trim().replace(/　/g,'').trim();return !/^《[^》]+》$/.test(s)&&TL.indexOf(s)<0})
     .map(function(ln){return ln.replace(/^　+/,'').replace(/\s+$/,'')}).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function normalize(scr,scenes){var names=scenes.slice().sort(function(a,b){return a.order-b.order}).map(function(s){return s.name}),segs=[];
-  scr.forEach(function(r){if(r.dup_of)return;var body=cleanText(r.text||'');if(body.length<20)return;var src=r.source||{};
+  scr.forEach(function(r){if(r.dup_of||!r.scenes||!r.scenes.length)return;var body=cleanText(r.text||'');if(body.length<20)return;var src=r.source||{};
     segs.push({id:r.id,label:r.scenes[0],scen:names.indexOf(r.scenes[0])+1,text:body,source:{display:src.display||null,title:src.title||null,verified:!!src.verified}})});
   if(!names.length||!segs.length)throw new Error('empty');return{scenarios:names,segments:segs}}
 function renderAll(){renderSide();renderScenHome();renderRandom();renderSearch();renderDaily();renderFoot();horizonOn=false;initHorizon()}
 function refreshLive(){
   if(location.hostname.indexOf('falun-dafa-books')<0||!window.fetch)return;
-  Promise.all([fetch('scriptures.json').then(function(r){if(!r.ok)throw 0;return r.json()}),fetch('scenes.json').then(function(r){if(!r.ok)throw 0;return r.json()})])
+  Promise.all([fetch('scriptures.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}),fetch('scenes.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})])
     .then(function(v){var nd=normalize(v[0],v[1]);if(JSON.stringify(nd)===JSON.stringify(DATA))return;DATA=nd;
       var keep=current;renderAll();setCounts();current={page:null,scen:0};route(keep.scen?{page:'scen',scen:keep.scen}:{page:keep.page||'scen'},{first:true})}).catch(function(){});
 }
