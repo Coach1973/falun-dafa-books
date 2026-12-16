@@ -325,3 +325,11 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pp-qr{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
 .pp-qr canvas{width:220px;height:220px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
 .pp-qr .pp-qr-note{font-size:20px;color:var(--muted);max-width:420px;margin:0}
+
+/* 頁尾橫排強制修正 2026-12-16-2254（防舊快取與欄寬壓窄） */
+footer.foot .wrap{display:block!important;width:min(1320px,100% - 48px)!important;margin-inline:auto!important}
+footer.foot .bigname{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+footer.foot ul.sitemap{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px 32px!important}
+footer.foot ul.sitemap li{white-space:nowrap!important}
+footer.foot .foot-credits{display:block!important;margin-top:24px!important}
+footer.foot .foot-credits p{display:flex!important;flex-wrap:wrap!important;gap:6px 32px!important}
