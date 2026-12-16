@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>醍醐灌頂｜比學比修・法輪大法經書情境學法</title>
+<meta name="description" content="師父一句話，醍醐灌頂。翻開一張牌，隨機抽一句金句，當下點醒。">
+<style>
+:root{
+  --night:#06112e; --deep:#0b1d47; --navy:#13306e; --sky:#2d6fd2; --sky2:#5fa0ea; --azure:#459ad3;
+  --mist:#eef6fc; --cloud:#f7fbff; --gold:#d1a577; --gold-hi:#f3cf7a; --gold-deep:#9a6b2f; --amber:#e8a93f;
+  --ink:#1c2f4a; --text:#3a4a5e; --paper:#fffdf8; --line:#dbe6f2;
+  --serif:SimSun,"新細明體","細明體",PMingLiU,MingLiU,"Noto Serif TC","Songti TC",Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif); font-size:22px; line-height:1.75; color:var(--mist);
+  background:
+    radial-gradient(1100px 620px at 50% -8%, rgba(95,160,234,.34), transparent 62%),
+    radial-gradient(900px 560px at 88% 108%, rgba(232,169,63,.16), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--deep) 46%, var(--navy) 100%);
+  min-height:100svh; overflow-x:hidden;
+  word-break:keep-all; line-break:strict; overflow-wrap:break-word;
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.rays{position:fixed;inset:-30% -10% auto;height:120svh;pointer-events:none;z-index:0;opacity:.5;
+  background:conic-gradient(from 180deg at 50% -6%, transparent 0deg, rgba(243,207,122,.10) 7deg, transparent 14deg, rgba(95,160,234,.10) 21deg, transparent 28deg, rgba(243,207,122,.12) 35deg, transparent 42deg, rgba(95,160,234,.08) 49deg, transparent 56deg, rgba(243,207,122,.10) 63deg, transparent 70deg, rgba(95,160,234,.10) 77deg, transparent 84deg, rgba(243,207,122,.08) 91deg, transparent 98deg);
+  animation:raySway 16s ease-in-out infinite alternate; transform-origin:50% 0}
+@keyframes raySway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{padding:26px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:24px;letter-spacing:.35em;color:var(--gold-hi);text-decoration:none;font-weight:700}
+.top nav{display:flex;gap:10px;flex-wrap:wrap}
+.top nav a{color:var(--mist);text-decoration:none;font-size:20px;padding:6px 16px;border:1px solid rgba(219,230,242,.4);border-radius:999px;transition:.35s var(--ease)}
+.top nav a:hover{border-color:var(--gold-hi);color:var(--gold-hi);transform:translateY(-2px)}
+.hero{text-align:center;padding:52px 0 8px}
+.eyebrow{font-size:20px;letter-spacing:.55em;color:var(--gold);text-indent:.55em}
+h1{font-size:clamp(56px,10vw,104px);line-height:1.15;letter-spacing:.14em;text-indent:.14em;font-weight:700;
+  background:linear-gradient(180deg,#fff6da 0%,var(--gold-hi) 42%,var(--amber) 68%,var(--gold-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(232,169,63,.35)); text-wrap:balance}
+.lead{max-width:760px;margin:18px auto 0;color:#dbe7fb;font-size:22px}
+.lead em{color:var(--gold-hi);font-style:normal}
+.rise{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rise.in{opacity:1;transform:none}
+.stage{padding:44px 0 30px;display:flex;flex-direction:column;align-items:center}
+.halo{position:relative;width:min(92vw,560px)}
+.halo::before,.halo::after{content:"";position:absolute;inset:-46px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(243,207,122,.30) 0%, rgba(243,207,122,.10) 42%, transparent 68%);
+  animation:haloPulse 4.6s ease-in-out infinite}
+.halo::after{inset:-90px;animation-delay:2.3s;opacity:.6}
+@keyframes haloPulse{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.05);opacity:1}}
+.scene{perspective:1600px;position:relative;z-index:2}
+.card{position:relative;width:100%;aspect-ratio:4/5;max-height:640px;transform-style:preserve-3d;
+  transition:transform 1.15s var(--ease);cursor:pointer;will-change:transform}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 34px}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.34) 47%,rgba(255,246,218,.12) 53%,transparent 68%);
+  transform:translateX(-130%);animation:shine 5.2s var(--ease) infinite}
+@keyframes shine{0%,55%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.back{color:#3a2705;
+  background:
+    radial-gradient(420px 300px at 50% 18%, rgba(255,255,255,.65), transparent 62%),
+    linear-gradient(160deg,#fbe7b8 0%,var(--gold-hi) 34%,var(--amber) 68%,var(--gold-deep) 100%);
+  border:3px solid #ffe9b0; box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 10px rgba(243,207,122,.14),inset 0 0 0 2px rgba(154,107,47,.55)}
+.back .frame{position:absolute;inset:16px;border:2px solid rgba(154,107,47,.65);border-radius:20px;pointer-events:none}
+.back .frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(154,107,47,.45);border-radius:15px}
+.back .glyph{font-size:clamp(88px,20vw,148px);line-height:1;font-weight:700;color:#5c3d08;
+  text-shadow:0 2px 0 rgba(255,246,218,.8),0 10px 34px rgba(154,107,47,.45);animation:glyphFloat 5s ease-in-out infinite}
+@keyframes glyphFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.back .name{margin-top:14px;font-size:clamp(34px,7vw,46px);letter-spacing:.42em;text-indent:.42em;font-weight:700;color:#4a3206}
+.back .tap{margin-top:22px;font-size:20px;letter-spacing:.3em;text-indent:.3em;color:#6d4a0c;animation:tapBlink 2.2s ease-in-out infinite}
+@keyframes tapBlink{0%,100%{opacity:.45}50%{opacity:1}}
+.front{transform:rotateY(180deg);color:var(--ink);
+  background:
+    radial-gradient(460px 320px at 50% 0%, rgba(243,207,122,.5), transparent 62%),
+    linear-gradient(175deg,var(--paper) 0%,#fdf3da 58%,#f6e3b8 100%);
+  border:3px solid var(--gold-hi); box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 10px rgba(243,207,122,.14),inset 0 0 0 2px rgba(209,165,119,.5)}
+.front .theme{font-size:20px;letter-spacing:.4em;text-indent:.4em;color:var(--gold-deep);border:1px solid var(--gold);
+  border-radius:999px;padding:4px 18px 4px calc(18px + .4em);background:rgba(255,253,248,.7)}
+.front blockquote{max-width:100%;margin:30px 0 8px;font-size:clamp(30px,5.6vw,40px);line-height:1.65;font-weight:700;color:#22385c;text-wrap:balance}
+.front .src{margin-top:18px;font-size:20px;color:#7a5a1e}
+.front .src a{color:var(--sky);text-decoration:none;border-bottom:1px solid var(--sky2)}
+.stamp{position:absolute;right:22px;bottom:22px;width:118px;height:118px;border:4px solid #b3382e;border-radius:50%;
+  color:#b3382e;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:700;line-height:1.35;
+  transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;background:rgba(255,253,248,.55)}
+.stamp.on{animation:stampIn .55s var(--ease) forwards}
+@keyframes stampIn{0%{transform:rotate(-14deg) scale(2.4);opacity:0}60%{transform:rotate(-14deg) scale(.92);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
+.acts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:40px;position:relative;z-index:2}
+.btn{font-family:var(--serif);font-size:22px;letter-spacing:.12em;cursor:pointer;border-radius:999px;padding:14px 36px;
+  transition:.35s var(--ease);text-decoration:none;display:inline-block}
+.btn-gold{color:#3a2705;font-weight:700;border:2px solid #ffe9b0;
+  background:linear-gradient(160deg,#fbe7b8,var(--gold-hi) 45%,var(--amber));
+  box-shadow:0 14px 36px rgba(232,169,63,.35)}
+.btn-gold:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 46px rgba(232,169,63,.5)}
+.btn-ghost{color:var(--mist);background:rgba(19,48,110,.45);border:2px solid rgba(219,230,242,.5);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--gold-hi);color:var(--gold-hi);transform:translateY(-3px)}
+.count{margin-top:22px;font-size:20px;color:#b9cdf0;text-align:center}
+.count b{color:var(--gold-hi)}
+.marquee{margin:56px 0 0;overflow:hidden;border-top:1px solid rgba(219,230,242,.25);border-bottom:1px solid rgba(219,230,242,.25);
+  padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:64px;width:max-content;animation:mq 36s linear infinite;font-size:20px;letter-spacing:.3em;color:#9db9e6;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{padding:44px 0 56px;text-align:center;color:#9db9e6;font-size:20px;position:relative;z-index:2}
+footer .bigname{font-size:34px;letter-spacing:.4em;text-indent:.4em;color:var(--gold-hi);margin-bottom:12px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112svh) rotate(720deg);opacity:.15}}
+@media (max-width:640px){
+  body{font-size:20px}
+  .hero{padding-top:34px}
+  .card{aspect-ratio:3/4}
+  .face{padding:28px 22px}
+  .stamp{width:96px;height:96px;right:14px;bottom:14px}
+  .btn{padding:13px 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.15s!important}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="rays" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://falun-dafa-books.bymyway.com/">比學比修</a>
+    <nav aria-label="學法入口">
+      <a href="https://falun-dafa-books.bymyway.com/web.html#scen">情境學法</a>
+      <a href="https://falun-dafa-books.bymyway.com/web.html#random">隨緣一抽</a>
+      <a href="https://falun-dafa-books.bymyway.com/web.html#search">經文檢索</a>
+      <a href="https://falun-dafa-books.bymyway.com/web.html#daily">每日一推</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow rise">師父一句話</p>
+    <h1 class="rise">醍醐灌頂</h1>
+    <p class="lead rise">心裡有事的時候，翻開一張牌。師父一句話，不長，<em>當下點醒</em>。抽到哪一句，就是哪一句。</p>
+  </section>
+
+  <section class="stage" aria-label="醍醐灌頂抽句">
+    <div class="halo rise">
+      <div class="scene">
+        <div class="card" id="card" role="button" tabindex="0" aria-label="翻開醍醐灌頂牌">
+          <div class="face back">
+            <div class="frame" aria-hidden="true"></div>
+            <div class="glyph" aria-hidden="true">醒</div>
+            <div class="name">醍醐灌頂</div>
+            <div class="tap">點一下・翻牌</div>
+          </div>
+          <div class="face front">
+            <span class="theme" id="qTheme">都是好事</span>
+            <blockquote id="qText"></blockquote>
+            <p class="src" id="qSrc"></p>
+            <div class="stamp" id="stamp">謝謝師父<br>得到啟發</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="acts rise">
+      <button class="btn btn-gold" id="drawBtn" type="button">再抽一張</button>
+      <button class="btn btn-ghost" id="thankBtn" type="button">謝謝師父，得到啟發</button>
+    </div>
+    <p class="count rise">已收錄 <b id="qCount">8</b> 句醍醐灌頂・已蓋章 <b id="stampCount">0</b> 次</p>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+  <footer>
+    <p class="bigname">比學比修</p>
+    <p>本網頁由 Muse AI 製作</p>
+    <p>此網站為個人學法、檢索師父原話的一套系統，如有不當之處，敬請同修慈悲指正。</p>
+  </footer>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+var FALLBACK=[
+ {id:'q-001',text:'修煉中無論你們遇到好事與不好的事，都是好事，因為那是你們修煉了才出現的。',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-002',text:'這些魔難、痛苦都視為提高的好機會，都是好事，讓它多來、快來，自己好提高的快',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-003',text:'隨其自然，不要管它，都是好事兒',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-004',text:'無論是正面的反應、負面的反應，都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-005',text:'在修煉中你們所經歷的都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-006',text:'這些都是正常反應，而且都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-007',text:'不管怎麼樣吧，做的都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
+ {id:'q-008',text:'修煉了甚麼事情都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'}
+];
+var quotes=FALLBACK.slice(), current=null, flipped=false;
+var card=document.getElementById('card'), qText=document.getElementById('qText'),
+    qTheme=document.getElementById('qTheme'), qSrc=document.getElementById('qSrc'),
+    stamp=document.getElementById('stamp');
+function pick(){
+  if(!quotes.length) return null;
+  var q;
+  do{ q=quotes[Math.floor(Math.random()*quotes.length)]; }
+  while(quotes.length>1 && current && q.id===current.id);
+  return q;
+}
+function render(q){
+  current=q;
+  qTheme.textContent=q.theme||'醍醐灌頂';
+  qText.textContent=q.text||'';
+  var s=q.source||{};
+  if(s.verified && s.display){
+    qSrc.innerHTML='出處：'+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener">'+s.display+'</a>':s.display);
+  }else{
+    qSrc.textContent='出處：'+(s.display||'出處核對中');
+  }
+  stamp.classList.remove('on');
+}
+function draw(flipFirst){
+  var q=pick(); if(!q) return;
+  if(flipped && !flipFirst){
+    card.classList.remove('flipped'); flipped=false;
+    setTimeout(function(){ render(q); card.classList.add('flipped'); flipped=true; burst(); },620);
+  }else{
+    render(q); card.classList.add('flipped'); flipped=true; burst();
+  }
+}
+card.addEventListener('click',function(){ if(!flipped) draw(true); });
+card.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!flipped){e.preventDefault();draw(true);} });
+document.getElementById('drawBtn').addEventListener('click',function(){ draw(false); });
+/* 蓋章＋撒彩帶，進度存 localStorage */
+var KEY='bxbx-tihu-stamps';
+function stampTotal(){ try{return parseInt(localStorage.getItem(KEY)||'0',10)||0;}catch(e){return 0;} }
+function showStamps(){ document.getElementById('stampCount').textContent=stampTotal(); }
+showStamps();
+document.getElementById('thankBtn').addEventListener('click',function(){
+  if(!flipped){ draw(true); }
+  stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
+  try{ localStorage.setItem(KEY,String(stampTotal()+1)); }catch(e){}
+  showStamps(); confetti();
+});
+function confetti(){
+  var box=document.getElementById('confetti');
+  var colors=['#f3cf7a','#e8a93f','#5fa0ea','#d1a577','#fff6da','#459ad3'];
+  for(var i=0;i<90;i++){
+    var el=document.createElement('i');
+    el.style.left=(Math.random()*100)+'vw';
+    el.style.background=colors[i%colors.length];
+    el.style.animationDuration=(2.2+Math.random()*2.4)+'s';
+    el.style.animationDelay=(Math.random()*.5)+'s';
+    el.style.transform='rotate('+(Math.random()*360)+'deg)';
+    box.appendChild(el);
+    (function(n){ setTimeout(function(){ n.remove(); },5600); })(el);
+  }
+}
+/* 跑馬燈：主題詞 */
+(function(){
+  var words=['醍醐灌頂','都是好事','師父一句話','當下點醒','比學比修','真善忍'];
+  var html=words.concat(words).map(function(w){return '<span>'+w+'</span>';}).join('');
+  document.getElementById('mqTrack').innerHTML=html;
+})();
+/* rise 淡入＋錨點直達保險 */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12}):null;
+document.querySelectorAll('.rise').forEach(function(el){ if(io) io.observe(el); else el.classList.add('in'); });
+function revealInView(){
+  document.querySelectorAll('.rise:not(.in)').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight && r.bottom>0) el.classList.add('in');
+  });
+}
+setTimeout(revealInView,400); addEventListener('load',function(){ setTimeout(revealInView,400); });
+addEventListener('hashchange',function(){ setTimeout(revealInView,650); setTimeout(revealInView,1300); });
+/* 金粉粒子＋流光尾跡 canvas */
+var cv=document.getElementById('fx'), ctx=cv.getContext('2d'), W=0,H=0,parts=[],trail=[],mx=-999,my=-999;
+function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+resize(); addEventListener('resize',resize);
+for(var i=0;i<130;i++) parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,s:.12+Math.random()*.4,ph:Math.random()*6.28});
+addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; trail.push({x:mx,y:my,life:1}); if(trail.length>42) trail.shift(); });
+function burst(){
+  var r=card.getBoundingClientRect(), cx=(r.left+r.width/2)/innerWidth, cy=(r.top+r.height/2)/innerHeight;
+  for(var i=0;i<36;i++){ var a=Math.random()*6.28, v=.0015+Math.random()*.004;
+    parts.push({x:cx,y:cy,r:1+Math.random()*2.4,s:0,ph:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1}); }
+}
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(t){
+  ctx.clearRect(0,0,W,H);
+  for(var i=parts.length-1;i>=0;i--){ var p=parts[i];
+    if(p.life!==undefined){ p.x+=p.vx; p.y+=p.vy; p.vy+=.00004; p.life-=.012; if(p.life<=0){parts.splice(i,1);continue;} }
+    else { p.y-=p.s/H*2; p.x+=Math.sin(t/1600+p.ph)*.00025; if(p.y<-.02){p.y=1.02;p.x=Math.random();} }
+    var tw=.45+.55*Math.abs(Math.sin(t/900+p.ph));
+    ctx.beginPath(); ctx.arc(p.x*W,p.y*H,p.r,0,6.29);
+    ctx.fillStyle='rgba(243,207,122,'+(0.75*tw*(p.life===undefined?1:p.life)).toFixed(3)+')'; ctx.fill();
+  }
+  for(var j=0;j<trail.length;j++){ var tr=trail[j]; tr.life-=.03;
+    ctx.beginPath(); ctx.arc(tr.x,tr.y,3+10*(1-tr.life),0,6.29);
+    ctx.fillStyle='rgba(95,160,234,'+(0.16*Math.max(tr.life,0)).toFixed(3)+')'; ctx.fill(); }
+  trail=trail.filter(function(tr){return tr.life>0;});
+  if(!reduced && !document.hidden) requestAnimationFrame(tick);
+}
+if(!reduced) requestAnimationFrame(tick);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden && !reduced) requestAnimationFrame(tick); });
+/* 讀 quotes.json，失敗用內嵌種子句 */
+function applyData(list){
+  if(Array.isArray(list)&&list.length){ quotes=list; document.getElementById('qCount').textContent=list.length; }
+}
+try{
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},4000):null;
+  fetch('quotes.json',{signal:ctrl?ctrl.signal:undefined}).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(applyData).catch(function(){ applyData(FALLBACK); });
+}catch(e){ applyData(FALLBACK); }
+})();
+</script>
+</body>
+</html>
