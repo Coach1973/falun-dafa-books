@@ -80,8 +80,6 @@ h1{font-size:clamp(56px,10vw,104px);line-height:1.15;letter-spacing:.14em;text-i
     radial-gradient(460px 320px at 50% 0%, rgba(243,207,122,.5), transparent 62%),
     linear-gradient(175deg,var(--paper) 0%,#fdf3da 58%,#f6e3b8 100%);
   border:3px solid var(--gold-hi); box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 0 10px rgba(243,207,122,.14),inset 0 0 0 2px rgba(209,165,119,.5)}
-.front .theme{font-size:20px;letter-spacing:.4em;text-indent:.4em;color:var(--gold-deep);border:1px solid var(--gold);
-  border-radius:999px;padding:4px 18px 4px calc(18px + .4em);background:rgba(255,253,248,.7)}
 .front blockquote{max-width:100%;margin:30px 0 8px;font-size:clamp(30px,5.6vw,40px);line-height:1.65;font-weight:700;color:#22385c;text-wrap:balance}
 .front .src{margin-top:18px;font-size:20px;color:#7a5a1e}
 .front .src a{color:var(--sky);text-decoration:none;border-bottom:1px solid var(--sky2)}
@@ -154,7 +152,6 @@ footer .bigname{font-size:34px;letter-spacing:.4em;text-indent:.4em;color:var(--
             <div class="tap">點一下・翻牌</div>
           </div>
           <div class="face front">
-            <span class="theme" id="qTheme">都是好事</span>
             <blockquote id="qText"></blockquote>
             <p class="src" id="qSrc"></p>
             <div class="stamp" id="stamp">謝謝師父<br>得到啟發</div>
@@ -166,7 +163,7 @@ footer .bigname{font-size:34px;letter-spacing:.4em;text-indent:.4em;color:var(--
       <button class="btn btn-gold" id="drawBtn" type="button">再抽一張</button>
       <button class="btn btn-ghost" id="thankBtn" type="button">謝謝師父，得到啟發</button>
     </div>
-    <p class="count rise">已收錄 <b id="qCount">8</b> 句醍醐灌頂・已蓋章 <b id="stampCount">0</b> 次</p>
+    <p class="count rise">已收錄 <b id="qCount">95</b> 句醍醐灌頂・已蓋章 <b id="stampCount">0</b> 次</p>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
@@ -183,18 +180,18 @@ footer .bigname{font-size:34px;letter-spacing:.4em;text-indent:.4em;color:var(--
 (function(){
 'use strict';
 var FALLBACK=[
- {id:'q-001',text:'修煉中無論你們遇到好事與不好的事，都是好事，因為那是你們修煉了才出現的。',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-002',text:'這些魔難、痛苦都視為提高的好機會，都是好事，讓它多來、快來，自己好提高的快',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-003',text:'隨其自然，不要管它，都是好事兒',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-004',text:'無論是正面的反應、負面的反應，都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-005',text:'在修煉中你們所經歷的都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-006',text:'這些都是正常反應，而且都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-007',text:'不管怎麼樣吧，做的都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'},
- {id:'q-008',text:'修煉了甚麼事情都是好事',source:{display:'出處核對中',url:'',verified:false},theme:'都是好事',added:'2026-12-16'}
+ {id:'q-001',text:'修煉中無論你們遇到好事與不好的事，都是好事，因為那是你們修煉了才出現的。',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-002',text:'這些魔難、痛苦都視為提高的好機會，都是好事，讓它多來、快來，自己好提高的快',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-003',text:'隨其自然，不要管它，都是好事兒',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-004',text:'無論是正面的反應、負面的反應，都是好事',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-005',text:'在修煉中你們所經歷的都是好事',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-006',text:'這些都是正常反應，而且都是好事',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-007',text:'不管怎麼樣吧，做的都是好事',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'},
+ {id:'q-008',text:'修煉了甚麼事情都是好事',source:{display:'出處核對中',url:'',verified:false},added:'2026-12-16'}
 ];
 var quotes=FALLBACK.slice(), current=null, flipped=false;
 var card=document.getElementById('card'), qText=document.getElementById('qText'),
-    qTheme=document.getElementById('qTheme'), qSrc=document.getElementById('qSrc'),
+    qSrc=document.getElementById('qSrc'),
     stamp=document.getElementById('stamp');
 function pick(){
   if(!quotes.length) return null;
@@ -205,7 +202,6 @@ function pick(){
 }
 function render(q){
   current=q;
-  qTheme.textContent=q.theme||'醍醐灌頂';
   qText.textContent=q.text||'';
   var s=q.source||{};
   if(s.verified && s.display){
