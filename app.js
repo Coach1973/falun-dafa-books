@@ -211,7 +211,7 @@ function scoredHits(kw){
 function renderSearch(){
   var p=$('#page-search');
   var hot=HOT.map(function(k){return [k,hits(k).length]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,12);
-  p.innerHTML='<div class="pg-head grid-min">'+photo('books-sky.webp',960,300,'藍天白雲上的《轉法輪》','#9cc2ea','100% 50%')
+  p.innerHTML='<div class="pg-head grid-min">'+photo('books-sky.webp',960,300,'藍天白雲上的《轉法輪》','#9cc2ea','90% 50%')
     +'<div><p class="eyebrow rise">經文檢索</p><h2 class="h2 rise">打幾個字，<em>找到那一段</em></h2>'
     +'<p class="lead">在本庫收錄的 '+DATA.segments.length+' 段經文裡找；查全部經書，請到官網經書檢索。</p></div></div>'
     +'<div class="search-box"><label class="sr-only" for="kw">輸入關鍵字</label><input class="search-in" id="kw" type="search" placeholder="輸入關鍵字，或寫下困難，例如：我被騙了" autocomplete="off"></div>'
