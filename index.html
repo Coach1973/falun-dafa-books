@@ -673,7 +673,7 @@ function initVersion(){
   if(saved==='web'||saved==='mobile'){var lp=$('#lastPick');lp.hidden=false;
     lp.innerHTML='您上次選的是'+(saved==='web'?'網頁版':'手機版')+'，<a href="'+page(saved)+'">直接進入'+(saved==='web'?'網頁版':'手機版')+' →</a>'}
   $$('.pick').forEach(function(a){a.addEventListener('click',function(){store.set('bxbx-version',a.dataset.ver)})});
-  $$('.way').forEach(function(a){a.href=page(VER)+'#'+a.dataset.page});
+  $$('.way').forEach(function(a){a.href=a.dataset.page==='tihu'?'tihu.html':page(VER)+'#'+a.dataset.page});
 }
 
 /* 找情境 */
