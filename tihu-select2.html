@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>醍醐灌頂第二批候選 134 句勾選｜比學比修，學法無時無刻</title>
+<style>
+  *{box-sizing:border-box}
+  html{word-break:keep-all;line-break:strict}
+  body{margin:0;background:linear-gradient(180deg,#06112e,#0d2456 320px,#f7f1de 320px);color:#1c2438;
+    font-family:SimSun,"新細明體",細明體,PMingLiU,MingLiU,Georgia,serif;font-size:21px;line-height:1.7;
+    overflow-wrap:break-word}
+  header{color:#f3cf7a;text-align:center;padding:34px 16px 26px}
+  header h1{margin:0 0 8px;font-size:36px;letter-spacing:.08em}
+  header p{margin:0;color:#dbe4ff;font-size:20px}
+  .toolbar{position:sticky;top:0;z-index:10;background:#0d2456;color:#fff;padding:12px 14px;
+    box-shadow:0 4px 16px rgba(6,17,46,.35)}
+  .toolbar .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;max-width:980px;margin:0 auto}
+  .count{font-size:23px;color:#f3cf7a;font-weight:bold;min-width:0}
+  button{font:inherit;font-size:20px;cursor:pointer;border:2px solid #e8a93f;background:#fff8e6;color:#6b4a00;
+    border-radius:999px;padding:6px 18px}
+  button.on{background:#e8a93f;color:#06112e;font-weight:bold}
+  button:active{transform:scale(.97)}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+  .hint{background:#fff;border:2px solid #e8a93f;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+  .card{background:#fff;border:2px solid #d9cfae;border-radius:14px;padding:16px 18px;margin-bottom:14px;
+    display:flex;gap:16px;align-items:flex-start;min-width:0}
+  .card.checked{border-color:#e8a93f;background:#fff6dd;box-shadow:0 2px 10px rgba(232,169,63,.35)}
+  .card .body{min-width:0;flex:1}
+  .num{color:#8a6d1f;font-size:20px;font-weight:bold}
+  .text{font-size:24px;line-height:1.65;margin:4px 0}
+  .src{color:#5a6478;font-size:20px}
+  .src a{color:#2456a6}
+  label.keep{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;
+    color:#6b4a00;font-weight:bold;font-size:20px;padding:6px 4px;flex:none}
+  label.keep input{width:38px;height:38px;accent-color:#e8a93f;cursor:pointer;margin:0}
+  .empty{text-align:center;color:#5a6478;padding:40px 0}
+  footer{text-align:center;color:#5a6478;font-size:20px;padding:0 16px 40px}
+  footer a{color:#2456a6}
+  @media (max-width:600px){
+    header h1{font-size:30px}
+    .text{font-size:22px}
+    .card{padding:14px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>醍醐灌頂第二批候選 134 句勾選</h1>
+  <p>勾選要留的句子，沒勾的下一批再看</p>
+</header>
+
+<div class="toolbar">
+  <div class="row">
+    <span class="count" id="count">載入中…</span>
+    <button id="btn-all" type="button">全選</button>
+    <button id="btn-none" type="button">全不選</button>
+    <button data-filter="all" class="fbtn on" type="button">全部</button>
+    <button data-filter="checked" class="fbtn" type="button">只看已勾</button>
+    <button data-filter="unchecked" class="fbtn" type="button">只看未勾</button>
+    <button id="btn-copy-checked" type="button">複製已勾清單</button>
+    <button id="btn-copy-unchecked" type="button">複製未勾清單</button>
+  </div>
+</div>
+
+<main>
+  <div class="hint">用法：看到想留的句子就勾右邊的「留」，勾選會自動存在這台裝置，關掉再開還在。勾完按上面「複製已勾清單」，貼回給 Muse 就好；沒勾的按「複製未勾清單」，下一批再勾。</div>
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>這一類目前沒有句子。</div>
+</main>
+
+<footer>
+  <a href="tihu.html">回醍醐灌頂翻牌</a>　·　<a href="index.html">比學比修，學法無時無刻</a>
+</footer>
+
+<script>
+(function(){
+  var KEY='bxbx-tihu-select2-v1';
+  var quotes=[];
+  var checked={};
+  try{ (JSON.parse(localStorage.getItem(KEY)||'[]')).forEach(function(id){checked[id]=1;}); }catch(e){}
+  var filter='all';
+  var listEl=document.getElementById('list');
+  var countEl=document.getElementById('count');
+  var emptyEl=document.getElementById('empty');
+
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(Object.keys(checked))); }catch(e){} }
+  function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function render(){
+    var n=quotes.filter(function(q){return checked[q.id];}).length;
+    countEl.textContent='已勾 '+n+' 句／共 '+quotes.length+' 句';
+    var shown=quotes.filter(function(q){
+      if(filter==='checked') return !!checked[q.id];
+      if(filter==='unchecked') return !checked[q.id];
+      return true;
+    });
+    emptyEl.hidden=shown.length>0;
+    listEl.innerHTML=shown.map(function(q){
+      var i=quotes.indexOf(q)+1;
+      var src=q.source||{};
+      var srcHtml=src.display?esc(src.display):'出處核對中';
+      if(src.url) srcHtml='<a href="'+esc(src.url)+'" target="_blank" rel="noopener">'+srcHtml+'</a>';
+      return '<div class="card'+(checked[q.id]?' checked':'')+'" data-id="'+esc(q.id)+'">'
+        +'<div class="body"><div class="num">第 '+i+' 句（'+esc(q.id)+'）</div>'
+        +'<div class="text">'+esc(q.text)+'</div>'
+        +'<div class="src">出處：'+srcHtml+'</div></div>'
+        +'<label class="keep"><input type="checkbox" data-id="'+esc(q.id)+'"'+(checked[q.id]?' checked':'')+'>留</label>'
+        +'</div>';
+    }).join('');
+  }
+
+  listEl.addEventListener('change',function(e){
+    var id=e.target.getAttribute('data-id');
+    if(!id) return;
+    if(e.target.checked) checked[id]=1; else delete checked[id];
+    save(); render();
+  });
+
+  document.getElementById('btn-all').addEventListener('click',function(){
+    quotes.forEach(function(q){checked[q.id]=1;}); save(); render();
+  });
+  document.getElementById('btn-none').addEventListener('click',function(){
+    checked={}; save(); render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.fbtn'),function(b){
+    b.addEventListener('click',function(){
+      filter=b.getAttribute('data-filter');
+      Array.prototype.forEach.call(document.querySelectorAll('.fbtn'),function(x){
+        x.classList.toggle('on',x===b);
+      });
+      render();
+    });
+  });
+
+  function copyList(wantChecked,btn){
+    var rows=quotes.filter(function(q){return !!checked[q.id]===wantChecked;})
+      .map(function(q){ return q.id+' '+q.text; });
+    var head=(wantChecked?'醍醐灌頂第二批已勾要留':'醍醐灌頂第二批未勾')+'（'+rows.length+' 句）';
+    var text=head+'\n'+rows.join('\n');
+    function done(){ var old=btn.textContent; btn.textContent='已複製 '+rows.length+' 句';
+      setTimeout(function(){btn.textContent=old;},1800); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('btn-copy-checked').addEventListener('click',function(){
+    copyList(true,this);
+  });
+  document.getElementById('btn-copy-unchecked').addEventListener('click',function(){
+    copyList(false,this);
+  });
+
+  fetch('quotes-batch2.json',{cache:'no-store'}).then(function(r){return r.json();})
+    .then(function(d){
+      quotes=Array.isArray(d)?d:(d.quotes||[]);
+      render();
+    }).catch(function(){
+      countEl.textContent='載入失敗，請重新整理';
+    });
+})();
+</script>
+</body>
+</html>
