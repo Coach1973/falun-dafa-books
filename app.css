@@ -266,6 +266,8 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .sitemap a{color:#dbe7fb;font-weight:500;text-decoration:none}
 .sitemap a:hover{color:var(--gold-hi)}
 .foot .side-note{margin:0;text-align:right}
+.foot .foot-credits{grid-column:1/-1;border-top:1px solid rgba(207,220,242,.22);padding-top:20px;display:grid;gap:10px}
+.foot .foot-credits p{margin:0;display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline}
 
 /* ---------- ㊿ 呼吸回頂、⑫ 簾幕 ---------- */
 .pulse-wrap{position:fixed;right:24px;bottom:24px;z-index:55;display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .3s,transform .3s}
