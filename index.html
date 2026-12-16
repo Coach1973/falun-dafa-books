@@ -122,7 +122,7 @@ section{position:relative}
 .js .rise{opacity:0;clip-path:inset(0 0 100%);transform:translateY(28px);transition:opacity .8s var(--ease),transform .9s var(--ease),clip-path .9s var(--ease)}
 .js .rise.in{opacity:1;clip-path:inset(0 0 -10%);transform:none}
 
-/* ---------- 五種學法 ---------- */
+/* ---------- 六種學法 ---------- */
 .ways{background:linear-gradient(180deg,#3f86dc 0,#bcd8f3 180px,var(--cloud) 520px)}
 .ways::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:url(images/sky-clouds.webp) center top/cover;opacity:.9;pointer-events:none;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
 .ways .lead{color:var(--ink)}
@@ -361,7 +361,7 @@ section{position:relative}
     <a class="brand" id="brandTop" href="#"><i aria-hidden="true"></i>比學比修</a>
     <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
-      <li><a href="#ways" data-curtain>五種學法</a></li>
+      <li><a href="#ways" data-curtain>六種學法</a></li>
       <li><a href="#scenes" data-curtain>情境</a></li>
       <li><a href="#daily" data-curtain>今日一段</a></li>
       <li><a href="#about" data-curtain>認識大法</a></li>
@@ -395,19 +395,19 @@ section{position:relative}
   </div>
 </section>
 
-<section class="sec ways" id="ways" data-nav="五種學法">
+<section class="sec ways" id="ways" data-nav="六種學法">
   <div class="wrap">
     <div class="ways-head grid-min">
       <div>
-        <p class="eyebrow rise">五種學法</p>
-        <h2 class="h2 rise">心裡有事的時候，<br><em>從這五個門</em>進去讀</h2>
+        <p class="eyebrow rise">六種學法</p>
+        <h2 class="h2 rise">心裡有事的時候，<br><em>從這六個門</em>進去讀</h2>
       </div>
       <p class="lead rise">每一段經文都標好情境和出處。不知道從哪裡讀起，就從眼前遇到的事開始。</p>
     </div>
     <div class="ways-body">
       <div class="morph" id="morph">
         <canvas id="morphCv" aria-hidden="true"></canvas>
-        <div class="morph-cap" aria-live="polite"><span id="morphName"><b>情境學法</b></span><span id="morphIdx">01／05</span></div>
+        <div class="morph-cap" aria-live="polite"><span id="morphName"><b>情境學法</b></span><span id="morphIdx">01／06</span></div>
       </div>
       <ol class="way-list" id="wayList">
         <li><a class="way" data-glyph="情" data-page="scen" href="https://falun-dafa-books.bymyway.com/web.html#scen">
@@ -430,6 +430,10 @@ section{position:relative}
           <div class="ph" style="--c:#6f8a5c"><img class="fade" src="images/meditate-rock.webp" width="638" height="600" loading="lazy" decoding="async" alt="林間岩石上打坐的煉功人"></div>
           <div><h3><span class="num">05</span>學法足跡</h3><p>收錄到的情境逐一點亮，一眼看出經文涵蓋了哪些處境。</p></div>
           <span class="go">看足跡 →</span></a></li>
+        <li><a class="way" data-glyph="醒" data-page="tihu" href="tihu.html">
+          <div class="ph" style="--c:#9a6b2f"><img class="fade" src="images/meditate-sea.webp" width="640" height="600" loading="lazy" decoding="async" alt="海邊盤腿打坐的煉功人"></div>
+          <div><h3><span class="num">06</span>醍醐灌頂</h3><p>師父一句話，翻開一張牌，當下點醒。</p></div>
+          <span class="go">去翻牌 →</span></a></li>
       </ol>
     </div>
   </div>
@@ -902,7 +906,7 @@ function initMorph(){
     items.forEach(function(a,k){a.addEventListener('pointerenter',function(){hover=true;show(k)});a.addEventListener('focus',function(){hover=true;show(k)});
       a.addEventListener('pointerleave',function(){hover=false});a.addEventListener('blur',function(){hover=false})});
   };
-  var go=function(){if(built)return;var fire=function(){(document.fonts&&document.fonts.load?document.fonts.load('900 128px "Noto Serif TC"','情抽檢日跡'):Promise.resolve()).then(build,build)};
+  var go=function(){if(built)return;var fire=function(){(document.fonts&&document.fonts.load?document.fonts.load('900 128px "Noto Serif TC"','情抽檢日跡醒'):Promise.resolve()).then(build,build)};
     (window.requestIdleCallback||function(f){setTimeout(f,200)})(fire)};
   var lastAct=0;['pointerdown','scroll'].forEach(function(ev){addEventListener(ev,function(){lastAct=performance.now()},{passive:true})});
   new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();
