@@ -234,9 +234,18 @@ function renderFoot(){
     +'<div class="legend"><span><i class="dot lit"></i>蓋過章</span><span><i class="dot read"></i>讀過</span><span><i class="dot"></i>還沒讀</span></div>'
     +'<ol class="dot-grid" id="dotGrid">'+dots+'</ol>'
     +'<p class="note">點亮的紀錄存在這台裝置的瀏覽器裡；換一台裝置，或清除瀏覽紀錄，就會重新開始。</p>'
+    +'<section class="passport" aria-label="學習護照"><h3>學習護照</h3>'
+    +'<p>換手機、換瀏覽器，或清除瀏覽紀錄之前，先把護照碼存下來；在新裝置貼上護照碼，讀過的情境與蓋過的章就會回來。</p>'
+    +'<label class="pp-label" for="ppCode">我的護照碼</label>'
+    +'<textarea class="pp-code" id="ppCode" rows="3" readonly></textarea>'
+    +'<div class="pp-row"><button class="btn btn-navy" type="button" id="ppCopy">複製護照碼</button></div>'
+    +'<label class="pp-label" for="ppIn">貼上護照碼恢復足跡</label>'
+    +'<textarea class="pp-code" id="ppIn" rows="3" placeholder="把之前存下的護照碼貼在這裡"></textarea>'
+    +'<div class="pp-row"><button class="btn btn-line" type="button" id="ppImport">恢復足跡</button><span class="pp-msg" id="ppMsg" role="status"></span></div>'
+    +'</section>'
     +'<div class="foot-sources"><div class="sh"><b>'+books.length+'</b>處經文出處</div><div class="marquee" id="marquee"><div class="marquee-track">'+one+one.replace(/<span>/g,'<span aria-hidden="true">')+'</div></div></div>'
     +'<figure class="foot-photo"><img class="fade" src="images/taipei-formation.webp" width="901" height="600" loading="lazy" decoding="async" alt="學員在廣場排出「法輪大法好」字樣"><figcaption>排字「法輪大法好」</figcaption></figure>';
-  after(p);refreshMarks();initMarquee();
+  after(p);refreshMarks();initMarquee();initPassport();
 }
 function refreshMarks(){
   var el=$('#footStats');
@@ -360,6 +369,60 @@ function initPresenter(){
     var i=ORDER.indexOf(current.page),n=(i+(e.key==='ArrowRight'?1:ORDER.length-1))%ORDER.length;
     e.preventDefault();go(ORDER[n],true);
   });
+}
+
+
+/* ---------- 學習護照：足跡匯出／匯入護照碼 ---------- */
+function ppEncode(){
+  var data={v:1,read:Array.from(readScen),stamped:Array.from(stamped),tihu:+(store.get('bxbx-tihu-stamps')||0)};
+  return 'BXBX1.'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function initPassport(){
+  var code=$('#ppCode');if(!code)return;
+  code.value=ppEncode();
+  var msg=$('#ppMsg');
+  $('#ppCopy').addEventListener('click',function(){
+    code.value=ppEncode();code.select();
+    var done=function(){msg.textContent='護照碼已複製，存到安全的地方。'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code.value).then(done,function(){document.execCommand('copy');done()});
+    else{document.execCommand('copy');done()}
+  });
+  $('#ppImport').addEventListener('click',function(){
+    var raw=$('#ppIn').value.trim();
+    try{
+      if(raw.indexOf('BXBX1.')!==0)throw 0;
+      var data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(6)))));
+      (data.read||[]).forEach(function(n){readScen.add(n)});
+      (data.stamped||[]).forEach(function(id){stamped.add(id)});
+      var t=+(store.get('bxbx-tihu-stamps')||0);
+      if((data.tihu||0)>t)store.set('bxbx-tihu-stamps',String(data.tihu));
+      save();code.value=ppEncode();refreshMarks();
+      msg.textContent='足跡已恢復：讀過 '+readScen.size+' 個情境，蓋章 '+stamped.size+' 段。';
+    }catch(e){msg.textContent='這組護照碼看不懂，請確認有完整貼上。'}
+  });
+}
+
+/* ---------- 手機版浮動漢堡：捲過一屏出現，隨時回選單 ---------- */
+function initFabMenu(){
+  if(VER!=='mobile')return;
+  var wrap=document.createElement('div');wrap.className='fab-wrap';
+  wrap.innerHTML='<nav class="fab-menu" id="fabMenu" aria-label="快速選單" hidden>'
+    +'<a href="#scen" data-go="scen">情境學法</a><a href="#random" data-go="random">隨緣一抽</a>'
+    +'<a href="#search" data-go="search">經文檢索</a><a href="#daily" data-go="daily">每日一推</a>'
+    +'<a href="tihu.html">醍醐灌頂</a><a href="index.html#about">認識大法</a>'
+    +'<a href="#foot" data-go="foot">學法足跡</a></nav>'
+    +'<button class="fab-btn" id="fabBtn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="fabMenu"><span></span><span></span><span></span></button>';
+  document.body.appendChild(wrap);
+  var btn=$('#fabBtn',wrap),m=$('#fabMenu',wrap);
+  var close=function(){m.hidden=true;btn.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','開啟選單')};
+  btn.addEventListener('click',function(){
+    var open=m.hidden;m.hidden=!open;btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+  });
+  $$('a',m).forEach(function(a){a.addEventListener('click',close)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var upd=function(){var show=scrollY>innerHeight;wrap.classList.toggle('show',show);if(!show)close()};
+  upd();addEventListener('scroll',upd,{passive:true});
 }
 
 /* ---------- ㊿ 呼吸回頂按鈕＋⑲ 回到頂端 ---------- */
@@ -559,7 +622,7 @@ function refreshLive(){
 /* ---------- 啟動 ---------- */
 initHeader();renderAll();initSitemap();
 route(parse(location.hash),{first:true});
-initRollers();initTyping();initPulse();initPresenter();initGlobe();initFlow();
+initRollers();initTyping();initPulse();initFabMenu();initPresenter();initGlobe();initFlow();
 nwRun($('#band'));nwRun($('.foot'));
 requestAnimationFrame(moveInd);
 refreshLive();
