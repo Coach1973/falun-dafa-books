@@ -660,7 +660,7 @@ function cleanText(text){text=text.replace(/https?:\/\/\S+/g,'').replace(/\[\d+\
   return text.split('\n').filter(function(ln){var s=ln.trim().replace(/　/g,'').trim();return !/^《[^》]+》$/.test(s)&&TL.indexOf(s)<0})
     .map(function(ln){return ln.replace(/^　+/,'').replace(/\s+$/,'')}).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function normalize(scr,scenes){var names=scenes.slice().sort(function(a,b){return a.order-b.order}).map(function(s){return s.name}),segs=[];
-  scr.forEach(function(r){if(r.dup_of||!r.scenes||!r.scenes.length)return;var body=cleanText(r.text||'');if(body.length<20)return;var src=r.source||{};
+  scr.forEach(function(r){if(r.dup_of||!r.scenes||!r.scenes.length)return;var body=cleanText(r.text||'');if(!body)return;var src=r.source||{};
     segs.push({id:r.id,label:r.scenes[0],scen:names.indexOf(r.scenes[0])+1,text:body,source:{display:src.display||null,title:src.title||null,verified:!!src.verified}})});
   if(!names.length||!segs.length)throw new Error('empty');return{scenarios:names,segments:segs}}
 function renderAll(){renderSide();renderScenHome();renderRandom();renderSearch();renderDaily();renderFoot();horizonOn=false;initHorizon()}
