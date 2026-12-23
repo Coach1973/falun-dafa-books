@@ -300,7 +300,7 @@ function countUp(el){
   },{threshold:.3}).observe(el);
 }
 /* ⑩ 跑馬燈：進畫面才跑 */
-function initMarquee(){var m=$('#marquee');if(!m||REDUCE)return;new IntersectionObserver(function(es){m.classList.toggle('run',es[0].isIntersecting)}).observe(m)}
+function initMarquee(){var m=$('#marquee');if(!m||REDUCE)return;var t=m.firstElementChild;new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&t.scrollWidth)t.style.animationDuration=Math.round(t.scrollWidth/2/50)+'s';m.classList.toggle('run',on)}).observe(m)}
 
 /* ---------- 每次產生內容後：不斷詞、文字升起、圖片淡入 ---------- */
 function after(root){nwRun(root);initRise(root);initImgs(root)}

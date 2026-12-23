@@ -932,7 +932,7 @@ function initHorizon(){
 }
 
 /* ⑩ 跑馬燈：進畫面才跑 */
-function initMarquee(){if(REDUCE)return;var m=$('#marquee');new IntersectionObserver(function(es){m.classList.toggle('run',es[0].isIntersecting)}).observe(m)}
+function initMarquee(){if(REDUCE)return;var m=$('#marquee');var t=m.firstElementChild;new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&t.scrollWidth)t.style.animationDuration=Math.round(t.scrollWidth/2/50)+'s';m.classList.toggle('run',on)}).observe(m)}
 
 /* 讀線上最新資料（同一個網站上才讀得到；讀不到就用內建資料） */
 function cleanText(text){text=text.replace(/https?:\/\/\S+/g,'').replace(/\[\d+\]/g,'');
