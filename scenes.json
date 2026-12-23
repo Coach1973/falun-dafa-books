@@ -42,17 +42,17 @@
  {
   "name": "不精進、帶修不修",
   "order": 9,
-  "count": 72
+  "count": 75
  },
  {
   "name": "身體不舒服、消業",
   "order": 10,
-  "count": 21
+  "count": 22
  },
  {
   "name": "同修有魔難怎麼幫",
   "order": 11,
-  "count": 8
+  "count": 9
  },
  {
   "name": "病業、求治病",
@@ -87,7 +87,7 @@
  {
   "name": "放不下錢工作慾望",
   "order": 18,
-  "count": 17
+  "count": 19
  },
  {
   "name": "羨慕別人有錢有福",
@@ -102,7 +102,7 @@
  {
   "name": "覺得修煉太難、忍不住",
   "order": 21,
-  "count": 56
+  "count": 57
  },
  {
   "name": "勸人學法、家人不修",
@@ -117,7 +117,7 @@
  {
   "name": "有人惹我、遇到麻煩事",
   "order": 24,
-  "count": 20
+  "count": 22
  },
  {
   "name": "吃苦為什麼",
@@ -127,7 +127,7 @@
  {
   "name": "病業魔難",
   "order": 26,
-  "count": 54
+  "count": 57
  },
  {
   "name": "有求之心",
@@ -137,12 +137,12 @@
  {
   "name": "替人承擔業力",
   "order": 28,
-  "count": 7
+  "count": 8
  },
  {
   "name": "矛盾向內找",
   "order": 29,
-  "count": 78
+  "count": 79
  },
  {
   "name": "配合做事主意不同",
@@ -157,12 +157,12 @@
  {
   "name": "救度眾生",
   "order": 32,
-  "count": 239
+  "count": 249
  },
  {
   "name": "正念",
   "order": 33,
-  "count": 168
+  "count": 176
  },
  {
   "name": "觀念轉變",
@@ -177,17 +177,17 @@
  {
   "name": "修煉是自己修",
   "order": 36,
-  "count": 179
+  "count": 180
  },
  {
   "name": "過關求消難",
   "order": 37,
-  "count": 30
+  "count": 31
  },
  {
   "name": "心性提高",
   "order": 38,
-  "count": 248
+  "count": 249
  },
  {
   "name": "名利",
@@ -207,17 +207,17 @@
  {
   "name": "煉功與修心",
   "order": 42,
-  "count": 38
+  "count": 39
  },
  {
   "name": "法大",
   "order": 43,
-  "count": 196
+  "count": 200
  },
  {
   "name": "承受壓力",
   "order": 44,
-  "count": 90
+  "count": 91
  },
  {
   "name": "環境複雜",
@@ -237,22 +237,22 @@
  {
   "name": "善",
   "order": 48,
-  "count": 64
+  "count": 67
  },
  {
   "name": "魔性",
   "order": 49,
-  "count": 18
+  "count": 19
  },
  {
   "name": "宗教與政治誤解",
   "order": 50,
-  "count": 34
+  "count": 36
  },
  {
   "name": "緣份與使命",
   "order": 51,
-  "count": 186
+  "count": 190
  },
  {
   "name": "社會中修煉",
@@ -272,7 +272,7 @@
  {
   "name": "精進",
   "order": 55,
-  "count": 316
+  "count": 319
  },
  {
   "name": "好人壞人標準",
@@ -282,12 +282,12 @@
  {
   "name": "真善忍",
   "order": 57,
-  "count": 22
+  "count": 23
  },
  {
   "name": "神傳文化",
   "order": 58,
-  "count": 51
+  "count": 53
  },
  {
   "name": "工作與學法",
@@ -297,7 +297,7 @@
  {
   "name": "功能好奇",
   "order": 60,
-  "count": 58
+  "count": 59
  },
  {
   "name": "奮鬥改變命運",
@@ -307,12 +307,12 @@
  {
   "name": "修煉改變人生",
   "order": 62,
-  "count": 8
+  "count": 10
  },
  {
   "name": "歷史身分好奇",
   "order": 63,
-  "count": 19
+  "count": 22
  },
  {
   "name": "衝突不高興時向內找",
@@ -322,22 +322,22 @@
  {
   "name": "洪法方式",
   "order": 65,
-  "count": 104
+  "count": 106
  },
  {
   "name": "理性認識法",
   "order": 66,
-  "count": 307
+  "count": 316
  },
  {
   "name": "覺得事情是偶然",
   "order": 67,
-  "count": 9
+  "count": 10
  },
  {
   "name": "離開大法還有機會嗎",
   "order": 68,
-  "count": 17
+  "count": 20
  },
  {
   "name": "上癮控制不了自己",
@@ -357,12 +357,12 @@
  {
   "name": "名錢色情的執著",
   "order": 72,
-  "count": 44
+  "count": 45
  },
  {
   "name": "悟性",
   "order": 73,
-  "count": 75
+  "count": 76
  },
  {
   "name": "大根器之人",
@@ -372,17 +372,17 @@
  {
   "name": "和常人合作做事",
   "order": 75,
-  "count": 15
+  "count": 16
  },
  {
   "name": "發正念走神",
   "order": 76,
-  "count": 18
+  "count": 19
  },
  {
   "name": "新學員能否圓滿",
   "order": 77,
-  "count": 53
+  "count": 58
  },
  {
   "name": "夢中見師父",
@@ -397,12 +397,12 @@
  {
   "name": "做事走極端",
   "order": 80,
-  "count": 46
+  "count": 47
  },
  {
   "name": "覺得自己不配、悲觀",
   "order": 81,
-  "count": 28
+  "count": 29
  },
  {
   "name": "為什麼要在迷中修",
@@ -417,7 +417,7 @@
  {
   "name": "否定舊勢力安排",
   "order": 84,
-  "count": 49
+  "count": 55
  },
  {
   "name": "求功能、求天目",
@@ -437,7 +437,7 @@
  {
   "name": "修口、說話",
   "order": 88,
-  "count": 24
+  "count": 25
  },
  {
   "name": "夫妻家庭與親情",
@@ -447,7 +447,7 @@
  {
   "name": "人為什麼來到世上、人身難得",
   "order": 90,
-  "count": 60
+  "count": 61
  },
  {
   "name": "專一不二法門、到處求法",
@@ -457,7 +457,7 @@
  {
   "name": "萬物都有生命",
   "order": 92,
-  "count": 25
+  "count": 30
  },
  {
   "name": "顯示心",
@@ -467,7 +467,7 @@
  {
   "name": "善惡有報",
   "order": 94,
-  "count": 26
+  "count": 30
  },
  {
   "name": "命裡有沒有、隨其自然",
@@ -487,12 +487,12 @@
  {
   "name": "戰爭天災與天象",
   "order": 98,
-  "count": 16
+  "count": 20
  },
  {
   "name": "師父法身看護",
   "order": 99,
-  "count": 26
+  "count": 27
  },
  {
   "name": "學生讀書與修煉",
@@ -507,17 +507,17 @@
  {
   "name": "做媒體、講真相",
   "order": 102,
-  "count": 98
+  "count": 107
  },
  {
   "name": "神韻、藝術與創作",
   "order": 103,
-  "count": 76
+  "count": 77
  },
  {
   "name": "情關、感情困擾",
   "order": 104,
-  "count": 13
+  "count": 14
  },
  {
   "name": "思想業、不好的念頭",
@@ -532,11 +532,11 @@
  {
   "name": "輔導員、協調人與學員",
   "order": 107,
-  "count": 140
+  "count": 142
  },
  {
   "name": "正法進程、時間緊迫",
   "order": 108,
-  "count": 84
+  "count": 88
  }
 ]
