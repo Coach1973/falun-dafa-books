@@ -24,6 +24,7 @@ var KEY_RE = /^[A-Za-z0-9_-]{16,48}$/;
 var cloudKey = (function(){var k=(store.get(KEY_STORE)||'').trim();return KEY_RE.test(k)?k:''})();
 var cloudState = {status: cloudKey ? 'syncing' : 'ready', updatedAt:'', lastSyncMs:0, syncing:false};
 var syncTimer = null;
+var syncSeq = 0;
 
 var PAGES = {
   scen:  {title:'情境學法', lead:'遇到哪一種處境，就點那個情境，讀師父在經書裡的相關講法。'},
@@ -516,7 +517,7 @@ function ckSyncCardsOnPage(){
 function ckApplyServerData(d){
   if(!d||!d.ok)return false;
   var changed=false;
-  if(d.key&&KEY_RE.test(d.key)&&d.key!==cloudKey){
+  if(!cloudKey&&d.key&&KEY_RE.test(d.key)){
     cloudKey=d.key;store.set(KEY_STORE,cloudKey);changed=true;
   }
   (d.read||[]).forEach(function(n){var v=+n;if(v>=1&&!readScen.has(v)){readScen.add(v);changed=true}});
@@ -569,6 +570,7 @@ function cloudSyncNow(opts){
     cloudState.status='ready';ckUpdateUI();return Promise.resolve(null);
   }
   if(cloudState.syncing&&!opts.force)return Promise.resolve(null);
+  var mySeq=++syncSeq;
   cloudState.syncing=true;
   cloudState.status='syncing';
   ckUpdateUI();
@@ -584,6 +586,7 @@ function cloudSyncNow(opts){
     body:JSON.stringify(payload)
   }).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||'sync failed');return j})})
     .then(function(d){
+      if(mySeq!==syncSeq)return d;
       cloudState.syncing=false;
       cloudState.status='synced';
       cloudState.updatedAt=d.updated_at||'';
@@ -598,6 +601,7 @@ function cloudSyncNow(opts){
       }
       return d;
     }).catch(function(err){
+      if(mySeq!==syncSeq)return null;
       cloudState.syncing=false;
       cloudState.status='offline';
       ckUpdateUI();
@@ -606,24 +610,9 @@ function cloudSyncNow(opts){
     });
 }
 function initCloudSync(){
-  var urlKey=ckReadUrlKey();
-  if(urlKey){
-    cloudKey=urlKey;
-    store.set(KEY_STORE,cloudKey);
-    cloudSyncNow({ensureKey:true,boundToast:true,force:true});
-  }else if(cloudKey||readScen.size>0||stamped.size>0||getTihuStamps()>0){
+  if(cloudKey||readScen.size>0||stamped.size>0||getTihuStamps()>0){
     cloudSyncNow({ensureKey:true,silent:true});
   }
-  document.addEventListener('visibilitychange',function(){
-    if(!document.hidden&&cloudKey&&Date.now()-cloudState.lastSyncMs>6000){
-      cloudSyncNow({ensureKey:true,silent:true});
-    }
-  });
-  addEventListener('focus',function(){
-    if(cloudKey&&Date.now()-cloudState.lastSyncMs>10000){
-      cloudSyncNow({ensureKey:true,silent:true});
-    }
-  });
 }
 
 /* QR 產生程式：qrcode-generator by Kazuhiko Arase (MIT) */
@@ -958,9 +947,25 @@ function refreshLive(){
 }
 
 /* ---------- 啟動 ---------- */
+var _urlKeyInit = ckReadUrlKey();
+if(_urlKeyInit){ cloudKey=_urlKeyInit; store.set(KEY_STORE,cloudKey); }
 initHeader();renderAll();initSitemap();
 route(parse(location.hash),{first:true});
-initCloudSync();
+if(_urlKeyInit){
+  cloudSyncNow({ensureKey:true,boundToast:true,force:true});
+}else{
+  initCloudSync();
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&cloudKey&&Date.now()-cloudState.lastSyncMs>6000){
+    cloudSyncNow({ensureKey:true,silent:true});
+  }
+});
+addEventListener('focus',function(){
+  if(cloudKey&&Date.now()-cloudState.lastSyncMs>10000){
+    cloudSyncNow({ensureKey:true,silent:true});
+  }
+});
 initRollers();initTyping();initPulse();initFabMenu();initPresenter();initGlobe();initFlow();
 nwRun($('#band'));nwRun($('.foot'));
 requestAnimationFrame(moveInd);
