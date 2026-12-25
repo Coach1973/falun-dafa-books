@@ -10,12 +10,20 @@ var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySele
 var esc = function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
 var phone = function(){return innerWidth<=768};
 var slow = function(){var c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||'')))};
-var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var loadSet = function(k){try{return new Set(JSON.parse(store.get(k)||'[]'))}catch(e){return new Set()}};
 var DATA = window.BXBX_DATA;
 var stamped = loadSet('bxbx-stamped');
 var readScen = loadSet('bxbx-read');
 var pad = function(n){return (n<10?'0':'')+n};
+
+/* ---------- 個人雲端鑰匙（免註冊・掃一次 QR 終身自動同步） ---------- */
+var SYNC_API = (location.hostname === 'event.bymyway.com' ? '' : 'https://event.bymyway.com') + '/api/bxbx/sync';
+var KEY_STORE = 'bxbx-cloud-key';
+var KEY_RE = /^[A-Za-z0-9_-]{16,48}$/;
+var cloudKey = (function(){var k=(store.get(KEY_STORE)||'').trim();return KEY_RE.test(k)?k:''})();
+var cloudState = {status: cloudKey ? 'syncing' : 'ready', updatedAt:'', lastSyncMs:0, syncing:false};
+var syncTimer = null;
 
 var PAGES = {
   scen:  {title:'情境學法', lead:'遇到哪一種處境，就點那個情境，讀師父在經書裡的相關講法。'},
@@ -31,7 +39,12 @@ function segsOf(n){return DATA.segments.filter(function(s){return s.scen===n})}
 function srcName(s){var x=s.source||{};return x.verified&&x.display?x.display:s.label}
 function bookNames(){var m={};DATA.segments.forEach(function(s){var t=s.source&&s.source.title;if(t)m[t]=(m[t]||0)+1});return Object.keys(m).sort(function(a,b){return m[b]-m[a]})}
 function scenStamped(n){return segsOf(n).some(function(s){return stamped.has(s.id)})}
-function save(){store.set('bxbx-stamped',JSON.stringify(Array.from(stamped)));store.set('bxbx-read',JSON.stringify(Array.from(readScen)))}
+function getTihuStamps(){return Math.max(0,parseInt(store.get('bxbx-tihu-stamps')||'0',10)||0)}
+function save(skipCloud){
+  store.set('bxbx-stamped',JSON.stringify(Array.from(stamped)));
+  store.set('bxbx-read',JSON.stringify(Array.from(readScen)));
+  if(!skipCloud)scheduleCloudSync();
+}
 
 /* ---------- ⑥ 經文卡（內容由資料產生）＋㊵ 長文自動收合＋㉝ 蓋章 ---------- */
 function cardHTML(seg,opts){
@@ -265,16 +278,40 @@ function renderFoot(){
     +'<h3 class="h2" style="font-size:32px">情境足跡點陣</h3>'
     +'<div class="legend"><span><i class="dot lit"></i>蓋過章</span><span><i class="dot read"></i>讀過</span><span><i class="dot"></i>還沒讀</span></div>'
     +'<ol class="dot-grid" id="dotGrid">'+dots+'</ol>'
-    +'<p class="note">點亮的紀錄存在這台裝置的瀏覽器裡；換一台裝置，或清除瀏覽紀錄，就會重新開始。</p>'
-    +'<section class="passport" aria-label="學習護照"><h3>學習護照</h3>'
-    +'<p>換手機、換瀏覽器，或清除瀏覽紀錄之前，先把護照碼存下來；在新裝置貼上護照碼，讀過的情境與蓋過的章就會回來。</p>'
-    +'<label class="pp-label" for="ppCode">我的護照碼</label>'
-    +'<textarea class="pp-code" id="ppCode" rows="3" readonly></textarea>'
-    +'<div class="pp-row"><button class="btn btn-navy" type="button" id="ppCopy">複製護照碼</button><button class="btn btn-line" type="button" id="ppQrDl">下載護照 QR</button></div>'
-    +'<div class="pp-qr"><canvas id="ppQr" width="440" height="440" aria-label="學習護照 QR code"></canvas><p class="pp-qr-note">這是你的學習護照 QR code，截圖或下載保存。換裝置時掃描它，把掃到的護照碼貼到下面，就能恢復學法足跡。</p></div>'
-    +'<label class="pp-label" for="ppIn">貼上護照碼恢復足跡</label>'
-    +'<textarea class="pp-code" id="ppIn" rows="3" placeholder="把之前存下的護照碼貼在這裡"></textarea>'
-    +'<div class="pp-row"><button class="btn btn-line" type="button" id="ppImport">恢復足跡</button><span class="pp-msg" id="ppMsg" role="status"></span></div>'
+    +'<p class="note" id="footCloudNote" data-no-nw>個人雲端鑰匙已啟用自動同步；免註冊、不留個資，手機掃一次 QR Code 就能跨裝置終身同步。</p>'
+    +'<section class="passport ck-box" aria-label="個人雲端鑰匙">'
+    +'<div class="ck-head"><h3>個人雲端鑰匙<small>免註冊・掃一次終身同步</small></h3>'
+    +'<span class="ck-pill" id="ckStatus" data-no-nw>準備中…</span></div>'
+    +'<p>每個人的學法進度獨立存放在專屬雲端置物櫃，<strong>免填姓名、免留電話、免設密碼</strong>。拿另一支手機掃一次下方 QR Code，或把同步連結傳到自己的另一台電腦點開，兩邊就會永久綁定；之後在哪一台讀經文、蓋章，另一台打開自動合併同步。</p>'
+    +'<div class="pp-qr ck-qr-wrap">'
+      +'<canvas id="ppQr" width="440" height="440" aria-label="個人雲端鑰匙同步 QR code"></canvas>'
+      +'<div class="ck-qr-side">'
+        +'<p class="pp-qr-note"><strong>掃一次，終身同步：</strong>用手機相機直接掃這個 QR Code 打開網頁，就會自動接上您的個人雲端鑰匙並合併足跡，以後換頁或重開都會自動同步，不必再貼文字。</p>'
+        +'<div class="pp-row ck-acts">'
+          +'<button class="btn btn-gold" type="button" id="ckCopyUrl">複製同步連結</button>'
+          +'<button class="btn btn-navy" type="button" id="ppQrDl">下載 QR 圖片</button>'
+          +'<button class="btn btn-line" type="button" id="ckSyncBtn">立即同步</button>'
+        +'</div>'
+        +'<p class="ck-key-line" data-no-nw>我的鑰匙編號：<code id="ckKeyText">啟用中…</code></p>'
+        +'<p class="ck-warn">這組連結與 QR Code 就是您專屬置物櫃的鑰匙，請只留給自己跨裝置使用，勿公開分享給他人。</p>'
+      +'</div>'
+    +'</div>'
+    +'<div class="ck-bind">'
+      +'<label class="pp-label" for="ppIn">已有其他裝置的同步連結、鑰匙編號，或舊版學習護照碼？</label>'
+      +'<textarea class="pp-code" id="ppIn" rows="2" placeholder="貼上同步連結（https://...?bxbx_key=...）、鑰匙編號（bxbx_...），或舊版學習護照碼（BXBX1....）"></textarea>'
+      +'<div class="pp-row"><button class="btn btn-navy" type="button" id="ppImport">綁定並無損合併</button><span class="pp-msg" id="ppMsg" role="status" data-no-nw></span></div>'
+    +'</div>'
+    +'<details class="ck-adv"><summary>進階備份與鑰匙管理（離線護照碼／換新鑰匙）</summary>'
+      +'<div class="ck-adv-in">'
+        +'<p>如果還想額外存一份純文字離線護照碼，或想幫這台裝置換一把全新空白鑰匙，可以在這裡操作：</p>'
+        +'<div class="pp-row">'
+          +'<button class="btn btn-line" type="button" id="ckCopyKey">複製純鑰匙編號</button>'
+          +'<button class="btn btn-line" type="button" id="ppCopy">複製離線護照碼（BXBX1）</button>'
+          +'<button class="btn btn-line ck-danger" type="button" id="ckResetKey">換一把全新鑰匙</button>'
+        +'</div>'
+        +'<textarea class="pp-code" id="ppCode" rows="2" readonly aria-label="離線護照碼" style="margin-top:12px"></textarea>'
+      +'</div>'
+    +'</details>'
     +'</section>'
     +'<div class="foot-sources"><div class="sh"><b>'+books.length+'</b>處經文出處</div><div class="marquee" id="marquee"><div class="marquee-track">'+one+one.replace(/<span>/g,'<span aria-hidden="true">')+'</div></div></div>'
     +'<figure class="foot-photo"><img class="fade" src="images/taipei-formation.webp" width="901" height="600" loading="lazy" decoding="async" alt="學員在廣場排出「法輪大法好」字樣"><figcaption>排字「法輪大法好」</figcaption></figure>';
@@ -331,6 +368,7 @@ function route(r,opt){
   $$('.page').forEach(function(pg){pg.classList.toggle('active',pg.id==='page-'+r.page)});
   if(r.page==='search'&&r.q!=null){var inp=$('#kw');if(inp&&inp.value!==r.q){inp.value=r.q;runSearch(r.q,false)}}
   if(r.page==='random')drawWheel();
+  if(r.page==='foot'&&!cloudKey)cloudSyncNow({ensureKey:true,silent:true});
   current={page:r.page,scen:r.scen||0};
   document.body.setAttribute('data-page',r.page+(r.scen?'-list':''));
   $$('[data-tab]').forEach(function(a){var on=a.getAttribute('data-tab')===r.page;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -405,10 +443,187 @@ function initPresenter(){
 }
 
 
-/* ---------- 學習護照：足跡匯出／匯入護照碼 ---------- */
+/* ---------- 個人雲端鑰匙：QR 自動同步＋向下相容舊版學習護照 ---------- */
 function ppEncode(){
-  var data={v:1,read:Array.from(readScen),stamped:Array.from(stamped),tihu:+(store.get('bxbx-tihu-stamps')||0)};
+  var data={v:1,read:Array.from(readScen),stamped:Array.from(stamped),tihu:getTihuStamps()};
   return 'BXBX1.'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function ckBaseDir(){
+  return location.origin + location.pathname.replace(/[^/]*$/,'');
+}
+function ckQrUrl(){
+  if(!cloudKey)return '';
+  return ckBaseDir()+'mobile.html?bxbx_key='+encodeURIComponent(cloudKey)+'#foot';
+}
+function ckShareUrl(){
+  if(!cloudKey)return '';
+  var file=VER==='mobile'?'mobile.html':'web.html';
+  return ckBaseDir()+file+'?bxbx_key='+encodeURIComponent(cloudKey)+'#foot';
+}
+function ckExtractKey(raw){
+  var s=String(raw||'').trim();
+  if(!s)return null;
+  if(KEY_RE.test(s))return s;
+  var m=s.match(/[?&#](?:bxbx_key|key)=([A-Za-z0-9_-]{16,48})/);
+  if(m&&KEY_RE.test(m[1]))return m[1];
+  return null;
+}
+function ckReadUrlKey(){
+  var k=null;
+  try{
+    var sp=new URLSearchParams(location.search);
+    var cand=(sp.get('bxbx_key')||sp.get('key')||'').trim();
+    if(KEY_RE.test(cand)){
+      k=cand;
+      sp.delete('bxbx_key');sp.delete('key');
+      var qs=sp.toString();
+      var clean=location.pathname+(qs?'?'+qs:'')+location.hash;
+      history.replaceState(null,'',clean);
+    }
+  }catch(e){}
+  return k;
+}
+function ckCopyText(text,onDone){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(onDone,function(){ckCopyFallback(text,onDone)});
+  }else ckCopyFallback(text,onDone);
+}
+function ckCopyFallback(text,onDone){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);if(onDone)onDone();
+}
+function ckShowToast(text){
+  var t=$('#ckToast');
+  if(!t){
+    t=document.createElement('div');t.id='ckToast';t.className='ck-toast';t.setAttribute('role','status');
+    t.addEventListener('click',function(){t.classList.remove('on')});
+    document.body.appendChild(t);
+  }
+  t.textContent=text;
+  requestAnimationFrame(function(){t.classList.add('on')});
+  clearTimeout(t._tm);
+  t._tm=setTimeout(function(){t.classList.remove('on')},5800);
+}
+function ckSyncCardsOnPage(){
+  $$('.card[data-id]').forEach(function(c){
+    if(stamped.has(c.dataset.id)){
+      var sl=$('.seal',c);if(sl)sl.classList.add('on');
+      var btn=$('.act-thanks',c);if(btn){btn.disabled=true;btn.textContent='已蓋章，謝謝師父'}
+    }
+  });
+}
+function ckApplyServerData(d){
+  if(!d||!d.ok)return false;
+  var changed=false;
+  if(d.key&&KEY_RE.test(d.key)&&d.key!==cloudKey){
+    cloudKey=d.key;store.set(KEY_STORE,cloudKey);changed=true;
+  }
+  (d.read||[]).forEach(function(n){var v=+n;if(v>=1&&!readScen.has(v)){readScen.add(v);changed=true}});
+  (d.stamped||[]).forEach(function(id){if(id&&!stamped.has(id)){stamped.add(id);changed=true}});
+  var tSrv=+(d.tihu||0),tLoc=getTihuStamps();
+  if(tSrv>tLoc){store.set('bxbx-tihu-stamps',String(tSrv));changed=true}
+  save(true);
+  if(changed){refreshMarks();ckSyncCardsOnPage()}
+  return changed;
+}
+function ckUpdateUI(){
+  var st=$('#ckStatus'),kt=$('#ckKeyText'),code=$('#ppCode'),note=$('#footCloudNote');
+  if(code)code.value=ppEncode();
+  if(kt)kt.textContent=cloudKey||'尚未啟用（點開情境或按立即同步即自動配發）';
+  if(st){
+    st.classList.remove('is-ok','is-wait','is-off');
+    if(cloudState.status==='synced'){
+      var hhmm=cloudState.updatedAt?cloudState.updatedAt.slice(11,16):'';
+      st.textContent='● 雲端已自動同步'+(hhmm?'（'+hhmm+'）':'');
+      st.classList.add('is-ok');
+    }else if(cloudState.status==='syncing'){
+      st.textContent='● 正在與雲端同步…';
+      st.classList.add('is-wait');
+    }else if(cloudState.status==='offline'){
+      st.textContent='● 暫存本機（連網後自動同步）';
+      st.classList.add('is-off');
+    }else{
+      st.textContent='● 點開任意情境即啟用雲端同步';
+      st.classList.add('is-wait');
+    }
+  }
+  if(note){
+    if(cloudState.status==='synced'){
+      note.textContent='已連接個人雲端鑰匙，目前讀過 '+readScen.size+' 個情境、蓋章 '+stamped.size+' 段，換手機或電腦打開都會自動同步。';
+    }else if(cloudState.status==='offline'){
+      note.textContent='目前無法連上雲端，足跡已安全保存在這台裝置，連上網路後會自動合併同步。';
+    }
+  }
+  ppDrawQr();
+}
+function scheduleCloudSync(){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){cloudSyncNow({ensureKey:true,silent:true})},650);
+}
+function cloudSyncNow(opts){
+  opts=opts||{};
+  if(!window.fetch)return Promise.resolve(null);
+  var hasLocal=readScen.size>0||stamped.size>0||getTihuStamps()>0;
+  if(!cloudKey&&!opts.ensureKey&&!hasLocal){
+    cloudState.status='ready';ckUpdateUI();return Promise.resolve(null);
+  }
+  if(cloudState.syncing&&!opts.force)return Promise.resolve(null);
+  cloudState.syncing=true;
+  cloudState.status='syncing';
+  ckUpdateUI();
+  var payload={
+    key:cloudKey||'',
+    read:Array.from(readScen),
+    stamped:Array.from(stamped),
+    tihu:getTihuStamps()
+  };
+  return fetch(SYNC_API,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload)
+  }).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||'sync failed');return j})})
+    .then(function(d){
+      cloudState.syncing=false;
+      cloudState.status='synced';
+      cloudState.updatedAt=d.updated_at||'';
+      cloudState.lastSyncMs=Date.now();
+      ckApplyServerData(d);
+      ckUpdateUI();
+      if(opts.boundToast){
+        ckShowToast('已綁定個人雲端鑰匙！已同步讀過 '+readScen.size+' 個情境、蓋章 '+stamped.size+' 段，以後免再掃描。');
+      }
+      if(opts.onMsg){
+        opts.onMsg('同步完成：讀過 '+readScen.size+' 個情境、蓋章 '+stamped.size+' 段。');
+      }
+      return d;
+    }).catch(function(err){
+      cloudState.syncing=false;
+      cloudState.status='offline';
+      ckUpdateUI();
+      if(opts.onErr)opts.onErr(err&&err.message?err.message:'暫時無法連上雲端，已先保存在本機。');
+      return null;
+    });
+}
+function initCloudSync(){
+  var urlKey=ckReadUrlKey();
+  if(urlKey){
+    cloudKey=urlKey;
+    store.set(KEY_STORE,cloudKey);
+    cloudSyncNow({ensureKey:true,boundToast:true,force:true});
+  }else if(cloudKey||readScen.size>0||stamped.size>0||getTihuStamps()>0){
+    cloudSyncNow({ensureKey:true,silent:true});
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&cloudKey&&Date.now()-cloudState.lastSyncMs>6000){
+      cloudSyncNow({ensureKey:true,silent:true});
+    }
+  });
+  addEventListener('focus',function(){
+    if(cloudKey&&Date.now()-cloudState.lastSyncMs>10000){
+      cloudSyncNow({ensureKey:true,silent:true});
+    }
+  });
 }
 
 /* QR 產生程式：qrcode-generator by Kazuhiko Arase (MIT) */
@@ -416,41 +631,112 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 //# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
 function ppDrawQr(){
   var cv=$('#ppQr');if(!cv||typeof qrcode==='undefined')return;
-  var code=ppEncode();
+  var ctx=cv.getContext('2d'),S=cv.width;
+  var qrUrl=ckQrUrl();
+  if(!qrUrl){
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,S,S);
+    ctx.fillStyle='#5c6b84';ctx.font='26px "Noto Sans TC",sans-serif';ctx.textAlign='center';
+    ctx.fillText('正在配發個人雲端鑰匙…',S/2,S/2);
+    return;
+  }
   try{
-    var qr=qrcode(0,'M');qr.addData(code);qr.make();
-    var n=qr.getModuleCount(),ctx=cv.getContext('2d'),S=cv.width,cell=S/(n+8);
+    var qr=qrcode(0,'M');qr.addData(qrUrl);qr.make();
+    var n=qr.getModuleCount(),cell=S/(n+8);
     ctx.fillStyle='#ffffff';ctx.fillRect(0,0,S,S);ctx.fillStyle='#06112e';
     for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+4)*cell,(r+4)*cell,Math.ceil(cell),Math.ceil(cell));
   }catch(e){
-    var ctx2=cv.getContext('2d');ctx2.fillStyle='#fff';ctx2.fillRect(0,0,cv.width,cv.height);
-    ctx2.fillStyle='#06112e';ctx2.font='28px sans-serif';ctx2.textAlign='center';
-    ctx2.fillText('足跡較多，請用護照碼文字保存',cv.width/2,cv.height/2);
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);
+    ctx.fillStyle='#06112e';ctx.font='26px sans-serif';ctx.textAlign='center';
+    ctx.fillText('請使用同步連結按鈕複製',S/2,S/2);
   }
 }
 function initPassport(){
-  var code=$('#ppCode');if(!code)return;
-  code.value=ppEncode();ppDrawQr();
+  var box=$('.passport');if(!box)return;
+  ckUpdateUI();
   var msg=$('#ppMsg');
-  $('#ppCopy').addEventListener('click',function(){
-    code.value=ppEncode();code.select();
-    var done=function(){msg.textContent='護照碼已複製，存到安全的地方。'};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code.value).then(done,function(){document.execCommand('copy');done()});
-    else{document.execCommand('copy');done()}
+  var setMsg=function(t){if(msg)msg.textContent=t};
+  var copyUrlBtn=$('#ckCopyUrl');
+  if(copyUrlBtn)copyUrlBtn.addEventListener('click',function(){
+    var goCopy=function(){
+      var u=ckShareUrl();
+      if(!u){setMsg('尚未取得鑰匙，請稍後再試。');return}
+      ckCopyText(u,function(){setMsg('同步連結已複製！貼到另一台手機或電腦打開就會自動同步。')});
+    };
+    if(!cloudKey)cloudSyncNow({ensureKey:true,force:true}).then(goCopy); else goCopy();
   });
-  var dl=$('#ppQrDl');if(dl)dl.addEventListener('click',function(){ppDrawQr();var a=document.createElement('a');a.href=$('#ppQr').toDataURL('image/png');a.download='比學比修-學習護照QR.png';a.click();msg.textContent='護照 QR 已下載，存到安全的地方。'});
-  $('#ppImport').addEventListener('click',function(){
-    var raw=$('#ppIn').value.trim();
+  var copyKeyBtn=$('#ckCopyKey');
+  if(copyKeyBtn)copyKeyBtn.addEventListener('click',function(){
+    if(!cloudKey){setMsg('尚未取得鑰匙，請先按「立即同步」。');return}
+    ckCopyText(cloudKey,function(){setMsg('個人鑰匙編號已複製：'+cloudKey)});
+  });
+  var syncBtn=$('#ckSyncBtn');
+  if(syncBtn)syncBtn.addEventListener('click',function(){
+    setMsg('正在同步雲端足跡…');
+    cloudSyncNow({ensureKey:true,force:true,onMsg:setMsg,onErr:setMsg});
+  });
+  var copyLegacy=$('#ppCopy');
+  if(copyLegacy)copyLegacy.addEventListener('click',function(){
+    var code=$('#ppCode');
+    var v=ppEncode();if(code){code.value=v;code.select()}
+    ckCopyText(v,function(){setMsg('離線護照碼（BXBX1）已複製。')});
+  });
+  var dl=$('#ppQrDl');
+  if(dl)dl.addEventListener('click',function(){
+    var doDl=function(){
+      ppDrawQr();
+      var a=document.createElement('a');
+      a.href=$('#ppQr').toDataURL('image/png');
+      a.download='比學比修-個人雲端鑰匙QR.png';
+      a.click();
+      setMsg('個人雲端鑰匙 QR 圖片已下載，請妥善保存。');
+    };
+    if(!cloudKey)cloudSyncNow({ensureKey:true,force:true}).then(doDl); else doDl();
+  });
+  var impBtn=$('#ppImport');
+  if(impBtn)impBtn.addEventListener('click',function(){
+    var raw=($('#ppIn').value||'').trim();
+    if(!raw){setMsg('請先貼上同步連結、鑰匙編號或舊版護照碼。');return}
+    // 1. 優先辨識：個人雲端鑰匙網址或鑰匙編號
+    var extracted=ckExtractKey(raw);
+    if(extracted){
+      cloudKey=extracted;
+      store.set(KEY_STORE,cloudKey);
+      setMsg('已辨識個人鑰匙，正在從雲端合併足跡…');
+      cloudSyncNow({
+        ensureKey:true,force:true,
+        onMsg:function(){
+          $('#ppIn').value='';
+          setMsg('已綁定個人雲端鑰匙並完成無損合併：讀過 '+readScen.size+' 個情境、蓋章 '+stamped.size+' 段！');
+        },
+        onErr:setMsg
+      });
+      return;
+    }
+    // 2. 向下相容：舊版學習護照碼（BXBX1.）
     try{
       if(raw.indexOf('BXBX1.')!==0)throw 0;
       var data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(6)))));
-      (data.read||[]).forEach(function(n){readScen.add(n)});
-      (data.stamped||[]).forEach(function(id){stamped.add(id)});
-      var t=+(store.get('bxbx-tihu-stamps')||0);
+      (data.read||[]).forEach(function(n){readScen.add(+n)});
+      (data.stamped||[]).forEach(function(id){stamped.add(String(id))});
+      var t=getTihuStamps();
       if((data.tihu||0)>t)store.set('bxbx-tihu-stamps',String(data.tihu));
-      save();code.value=ppEncode();ppDrawQr();refreshMarks();
-      msg.textContent='足跡已恢復：讀過 '+readScen.size+' 個情境，蓋章 '+stamped.size+' 段。';
-    }catch(e){msg.textContent='這組護照碼看不懂，請確認有完整貼上。'}
+      save(true);refreshMarks();ckSyncCardsOnPage();
+      $('#ppIn').value='';
+      setMsg('已無損匯入舊版學習護照，正在備份至個人雲端鑰匙…');
+      cloudSyncNow({
+        ensureKey:true,force:true,
+        onMsg:function(){setMsg('舊版護照已匯入並升級雲端自動同步：讀過 '+readScen.size+' 個情境、蓋章 '+stamped.size+' 段！')},
+        onErr:function(){setMsg('舊版護照已恢復到本機：讀過 '+readScen.size+' 個情境、蓋章 '+stamped.size+' 段（連網後將自動備份雲端）。')}
+      });
+    }catch(e){setMsg('這組內容看不懂，請確認貼的是同步連結、鑰匙編號（bxbx_...），或舊版護照碼（BXBX1...）。')}
+  });
+  var resetBtn=$('#ckResetKey');
+  if(resetBtn)resetBtn.addEventListener('click',function(){
+    if(!confirm('確定要為這台裝置換一把全新的空白個人雲端鑰匙嗎？（原本舊鑰匙的雲端資料仍會保留，不會刪除。）'))return;
+    cloudKey='';store.del(KEY_STORE);
+    readScen=new Set();stamped=new Set();store.set('bxbx-tihu-stamps','0');
+    save(true);refreshMarks();ckSyncCardsOnPage();
+    cloudSyncNow({ensureKey:true,force:true,onMsg:function(){setMsg('已換發全新個人雲端鑰匙！')},onErr:setMsg});
   });
 }
 
@@ -674,6 +960,7 @@ function refreshLive(){
 /* ---------- 啟動 ---------- */
 initHeader();renderAll();initSitemap();
 route(parse(location.hash),{first:true});
+initCloudSync();
 initRollers();initTyping();initPulse();initFabMenu();initPresenter();initGlobe();initFlow();
 nwRun($('#band'));nwRun($('.foot'));
 requestAnimationFrame(moveInd);

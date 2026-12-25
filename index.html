@@ -574,6 +574,28 @@ var VER = isMobile ? 'mobile' : 'web';
 var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var page = function(ver){return SITE + (ver==='mobile'?'mobile.html':'web.html')};
 
+/* 個人雲端鑰匙：若從首頁帶 ?bxbx_key= 進來，立即記住並背景拉取足跡 */
+(function(){
+  try{
+    var sp=new URLSearchParams(location.search),cand=(sp.get('bxbx_key')||sp.get('key')||'').trim();
+    if(/^[A-Za-z0-9_-]{16,48}$/.test(cand)){
+      store.set('bxbx-cloud-key',cand);
+      sp.delete('bxbx_key');sp.delete('key');
+      var qs=sp.toString();
+      history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+      var api=(location.hostname==='event.bymyway.com'?'':'https://event.bymyway.com')+'/api/bxbx/sync';
+      if(window.fetch){
+        var r=[],s=[],t=parseInt(store.get('bxbx-tihu-stamps')||'0',10)||0;
+        try{r=JSON.parse(store.get('bxbx-read')||'[]')}catch(e){}
+        try{s=JSON.parse(store.get('bxbx-stamped')||'[]')}catch(e){}
+        fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:cand,read:r,stamped:s,tihu:t})})
+          .then(function(x){return x.json()})
+          .then(function(d){if(!d||!d.ok)return;store.set('bxbx-read',JSON.stringify(d.read||[]));store.set('bxbx-stamped',JSON.stringify(d.stamped||[]));if((d.tihu||0)>t)store.set('bxbx-tihu-stamps',String(d.tihu))}).catch(function(){});
+      }
+    }
+  }catch(e){}
+})();
+
 /* ⑬ 取景器開場（同一個瀏覽器分頁只播一次，可跳過） */
 (function(){
   var seen=false;try{seen=sessionStorage.getItem('bxbxOpen')==='1'}catch(e){}

@@ -228,16 +228,53 @@ card.addEventListener('click',function(e){
 });
 card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); if(flipped) draw(false); else draw(true);} });
 document.getElementById('drawBtn').addEventListener('click',function(e){ e.stopPropagation(); draw(false); });
-/* 蓋章＋撒彩帶，進度存 localStorage */
+/* 蓋章＋撒彩帶，進度存 localStorage 並自動同步個人雲端鑰匙 */
 var KEY='bxbx-tihu-stamps';
+var SYNC_API=(location.hostname==='event.bymyway.com'?'':'https://event.bymyway.com')+'/api/bxbx/sync';
+var CK_KEY_STORE='bxbx-cloud-key', CK_RE=/^[A-Za-z0-9_-]{16,48}$/;
 function stampTotal(){ try{return parseInt(localStorage.getItem(KEY)||'0',10)||0;}catch(e){return 0;} }
 function showStamps(){ document.getElementById('stampCount').textContent=stampTotal(); }
+function ckGet(){ try{var k=(localStorage.getItem(CK_KEY_STORE)||'').trim(); return CK_RE.test(k)?k:'';}catch(e){return '';} }
+function ckSyncTihu(ensure){
+  if(!window.fetch) return;
+  var k=ckGet(), t=stampTotal();
+  if(!k && !ensure && t<=0) return;
+  var read=[], stamped=[];
+  try{ read=JSON.parse(localStorage.getItem('bxbx-read')||'[]'); }catch(e){}
+  try{ stamped=JSON.parse(localStorage.getItem('bxbx-stamped')||'[]'); }catch(e){}
+  fetch(SYNC_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,read:read,stamped:stamped,tihu:t})})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!d||!d.ok) return;
+      try{
+        if(d.key&&CK_RE.test(d.key)) localStorage.setItem(CK_KEY_STORE,d.key);
+        if(Array.isArray(d.read)) localStorage.setItem('bxbx-read',JSON.stringify(d.read));
+        if(Array.isArray(d.stamped)) localStorage.setItem('bxbx-stamped',JSON.stringify(d.stamped));
+        if((d.tihu||0)>stampTotal()) localStorage.setItem(KEY,String(d.tihu));
+      }catch(e){}
+      showStamps();
+    }).catch(function(){});
+}
+(function(){
+  try{
+    var sp=new URLSearchParams(location.search);
+    var cand=(sp.get('bxbx_key')||sp.get('key')||'').trim();
+    if(CK_RE.test(cand)){
+      localStorage.setItem(CK_KEY_STORE,cand);
+      sp.delete('bxbx_key'); sp.delete('key');
+      var qs=sp.toString();
+      history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+      ckSyncTihu(true); return;
+    }
+  }catch(e){}
+  if(ckGet()||stampTotal()>0) ckSyncTihu(false);
+})();
 showStamps();
 document.getElementById('thankBtn').addEventListener('click',function(e){ e.stopPropagation();
   if(!flipped){ draw(true); }
   stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
   try{ localStorage.setItem(KEY,String(stampTotal()+1)); }catch(e){}
-  showStamps(); confetti();
+  showStamps(); confetti(); ckSyncTihu(true);
 });
 function confetti(){
   var box=document.getElementById('confetti');
